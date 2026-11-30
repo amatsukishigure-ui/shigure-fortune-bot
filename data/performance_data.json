@@ -15147,5 +15147,49 @@
     "pattern_id": "reply_magnet",
     "post_id": "18648056110046386",
     "fetched_at": "2026-11-30T01:12:16.369652"
+  },
+  {
+    "views": 54,
+    "likes": 2,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "caligula",
+    "post_id": "18418201033089234",
+    "fetched_at": "2026-11-30T10:42:45.273026"
+  },
+  {
+    "views": 43,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_target",
+    "post_id": "18118128578275249",
+    "fetched_at": "2026-11-30T10:42:46.223584"
+  },
+  {
+    "views": 38,
+    "likes": 2,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18088182365333973",
+    "fetched_at": "2026-11-30T10:42:46.560467"
+  },
+  {
+    "views": 78,
+    "likes": 5,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "lucky_combo",
+    "post_id": "18005673725801630",
+    "fetched_at": "2026-11-30T10:42:47.358865"
   }
 ]
