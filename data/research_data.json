@@ -1,64 +1,6 @@
 {
   "topics": [
     {
-      "title": "「このままでいいのか」——そのループが止まらないのは、向きの問題だ",
-      "theme": "龍脈命術・ブランドコア/停滞からの脱出",
-      "hook_idea": "変わりたいのに変われない。それは意志の弱さじゃない。",
-      "key_points": [
-        "転職・引越し・恋愛——「決め手がなくて動けない」状態は気の向きが原因",
-        "龍脈命術は、どこへ向かえば気が味方するかを読む占い",
-        "当たる占いじゃなく、動ける占い。鑑定後に動けた人が正解を知っている"
-      ],
-      "summary": "トレンドに依存せず、ターゲットの内面に直接刺さるコアな投稿。「このままでいいのか」という停滞感を入口に、龍脈命術の「向き」という概念で突き抜ける。note・鑑定申込への導線として機能させる汎用ネタ。",
-      "source": "cultural_research",
-      "cultural_angle": "なし（ターゲット心理に基づく普遍的テーマ）",
-      "season_note": "お盆明け＝自分の生き方を見直しやすいタイミング。9月の転職・引越しシーズン直前の意識付け"
-    },
-    {
-      "title": "台風の「目」の話——嵐の中心だけが、静かだ",
-      "theme": "吉方位・風水・詩的投稿/台風×気の流れ",
-      "hook_idea": "台風の目の中だけは、風がない。嵐の中心に、静寂がある。",
-      "key_points": [
-        "龍脈命術でいう「気の流れ」は、天候・自然現象とリンクしている",
-        "人生の嵐の中にいるとき、動き回るより「中心を見つけること」が先",
-        "今の吉方位は、あなたの嵐の目——そこから動けば、同じ行動の結果が変わる"
-      ],
-      "summary": "台風13号のニュースを詩的に転化し、「嵐の目＝自分の中心・吉方位」という比喩で龍脈命術の世界観を表現する投稿。神秘的かつ論理的なブランドボイスを体現しやすいネタ。リーチ・エンゲージ両方を狙える。",
-      "source": "news_rss",
-      "cultural_angle": "日本の自然観（嵐・静寂・気）。道家的な「中心に帰る」思想",
-      "season_note": "台風シーズン真っ只中（8月）。自然現象を通じた気の語りが最もリアリティを持つ時期"
-    },
-    {
-      "title": "欧州右派政党 トランプ氏離れ鮮明",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "福井の山林遺体 26歳女性と判明",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "飛行中のパラグライダー墜落 死亡",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "山でサーモン養殖 28年1万t生産へ",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "死産の子に産着無償提供 広がる輪",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "RIZINで日本勢の王者消滅 6年ぶり",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
       "title": "伊藤沙莉「虎に翼」映画化は驚き",
       "description": "",
       "source": "Yahoo Japan ニュース"
@@ -4290,9 +4232,49 @@
       "title": "野田義治氏死去 小池栄子が追悼",
       "description": "",
       "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "在留資格「高度専門職」厳格化へ",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "リニアトンネル掘削完了は25%程度",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "富岳への不正アクセス 理研が謝罪",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "記事で被害者住所を詳細記載 批判",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "今年の車「エルグランド」に決定",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "PL学園募集中止へ 前田健太心境",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "M-1 ファイナリストの9組発表",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "TBS山形純菜アナ 第1子妊娠報告",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
     }
   ],
-  "last_updated": "2026-12-03T11:04:43.106341",
+  "last_updated": "2026-12-03T14:20:12.546452",
   "last_rss_count": 31,
   "last_cultural_count": 0
 }
