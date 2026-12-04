@@ -15477,5 +15477,38 @@
     "pattern_id": "daily_energy",
     "post_id": "17912189415669590",
     "fetched_at": "2026-12-03T14:17:31.277269"
+  },
+  {
+    "views": 45,
+    "likes": 4,
+    "replies": 4,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_target",
+    "post_id": "17948164908090301",
+    "fetched_at": "2026-12-04T02:36:24.106679"
+  },
+  {
+    "views": 316,
+    "likes": 10,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "18357784927267915",
+    "fetched_at": "2026-12-04T02:36:25.151825"
+  },
+  {
+    "views": 14,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "coconala_monitor",
+    "post_id": "18345695059272741",
+    "fetched_at": "2026-12-04T02:36:26.674971"
   }
 ]
