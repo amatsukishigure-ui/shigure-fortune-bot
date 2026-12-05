@@ -15631,5 +15631,27 @@
     "pattern_id": "daily_energy",
     "post_id": "18653960476037780",
     "fetched_at": "2026-12-05T09:54:05.208918"
+  },
+  {
+    "views": 306,
+    "likes": 18,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18103998560429831",
+    "fetched_at": "2026-12-05T22:06:36.393268"
+  },
+  {
+    "views": 314,
+    "likes": 15,
+    "replies": 7,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_target",
+    "post_id": "18123089752965824",
+    "fetched_at": "2026-12-05T22:06:36.686729"
   }
 ]
