@@ -15653,5 +15653,104 @@
     "pattern_id": "zodiac_target",
     "post_id": "18123089752965824",
     "fetched_at": "2026-12-05T22:06:36.686729"
+  },
+  {
+    "views": 1042,
+    "likes": 15,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "caligula",
+    "post_id": "18097995095677378",
+    "fetched_at": "2026-12-06T22:12:05.007858"
+  },
+  {
+    "views": 138,
+    "likes": 14,
+    "replies": 4,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18036677480677261",
+    "fetched_at": "2026-12-06T22:12:05.446758"
+  },
+  {
+    "views": 4264,
+    "likes": 66,
+    "replies": 6,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "18039386396905797",
+    "fetched_at": "2026-12-06T22:12:06.722241"
+  },
+  {
+    "views": 479,
+    "likes": 11,
+    "replies": 6,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "lucky_combo",
+    "post_id": "18121951972792868",
+    "fetched_at": "2026-12-06T22:12:07.090879"
+  },
+  {
+    "views": 123,
+    "likes": 2,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "coconala_monitor",
+    "post_id": "18118455281600210",
+    "fetched_at": "2026-12-06T22:12:07.905026"
+  },
+  {
+    "views": 815,
+    "likes": 9,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "caligula",
+    "post_id": "17961657621270608",
+    "fetched_at": "2026-12-06T22:12:09.004423"
+  },
+  {
+    "views": 216,
+    "likes": 10,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "ichi_gon",
+    "post_id": "18113100002002513",
+    "fetched_at": "2026-12-06T22:12:09.413729"
+  },
+  {
+    "views": 1920,
+    "likes": 41,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "ryumyaku_insight",
+    "post_id": "18177819148457345",
+    "fetched_at": "2026-12-06T22:12:10.367705"
+  },
+  {
+    "views": 112,
+    "likes": 11,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "17977283106187210",
+    "fetched_at": "2026-12-06T22:12:10.790978"
   }
 ]
