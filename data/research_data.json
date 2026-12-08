@@ -1,51 +1,6 @@
 {
   "topics": [
     {
-      "title": "「稼ぐ」マンション管理組合増加",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "海ほたるで迷惑行為 閉鎖繰り返す",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "巨人 元楽天監督の平石氏招へいへ",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "映画「VIVANT」17人が続投決定",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "国際情勢は歴史的変革期 政府方針",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "北海道で史上最も早い-20℃以下",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "ダンプカー衝突 自転車の男性重体",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "アパートで火事 1歳含む12人搬送",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "前澤友作氏なぜ敗訴 詐欺広告裁判",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
       "title": "台風・大雨の季節に「気の乱れ」を読む",
       "theme": "風水・気の流れ/自然災害と気の乱れ",
       "hook_idea": "台風が来るとき、大地の気も乱れている。",
@@ -4326,9 +4281,54 @@
       "source": "news_rss",
       "cultural_angle": "日本の夏の甲子園文化・逆転劇への共感",
       "season_note": "8月の甲子園シーズン。夏の終わりに人生を問い直す感情が高まるタイミング"
+    },
+    {
+      "title": "関文科相側 寄付金巡り記載不一致",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "立憲 民主改革に再結集呼びかけ",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "世田谷殺害 長女が不審者巡り相談",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "授業で児童に「踏み絵」させる",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "ニパウイルス疑い2人死亡 インド",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "しゃぶ葉 カニ食べ放題を巡り謝罪",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "冬の夜注意 歩行者の「蒸発現象」",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "フジ生田竜聖アナ退社へ フリーに",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "高校野球 夏の甲子園 全試合をハイライト動画で【随時更新】",
+      "description": "「球児たちの熱き戦いを動画で」ことしで108回目を迎えた夏の全国高校野球。甲子園球場での熱戦を全試合、ハイライト動画でお伝えしていきます。対戦カードの画像をクリックすると試合のニュース動画を見ることができます。（※データ放送ではご覧になれま",
+      "source": "NHKライフスタイル"
     }
   ],
-  "last_updated": "2026-12-08T12:32:08.368207",
+  "last_updated": "2026-12-08T21:14:00.293390",
   "last_rss_count": 31,
   "last_cultural_count": 0
 }
