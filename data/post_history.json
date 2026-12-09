@@ -1,28 +1,5 @@
 [
   {
-    "text": "♑山羊座で、「このままじゃない気がする」が頭から離れない人以外は、読まなくていい。\n\n#占い #龍脈命術",
-    "thread_posts": [
-      "♑山羊座で、「このままじゃない気がする」が頭から離れない人以外は、読まなくていい。\n\n#占い #龍脈命術",
-      "♑山羊座さん、今その感覚があるなら龍脈的には動き時のサインだよ。\n\n「このままでいいのかな」が口癖になって、もう何年も経っている。\n努力してないわけじゃない。でも何かが噛み合っていない。\n\nそれ、意志の問題じゃない。\n龍脈命術では「向かっている方向」を読む。星座占いが性格を見るのに対して、今いる場所・動く方向を見るのが龍脈命術。\n\n梅雨が明けたこの時期は、気の流れが一気に動き始める。\n今夜、窓を開けて南の風を少し入れてみて。\n\n当てはまる人、コメントで教えて。\n\n#龍脈命術 #占術家時雨 #動ける占い"
-    ],
-    "theme": "時雨の世界観/動ける占いとは",
-    "pattern_id": "caligula",
-    "quality_score": 0.0,
-    "attempts": 1,
-    "is_thread": true,
-    "thread_count": 2,
-    "zodiac_boost": "♑山羊座",
-    "pending_at": "2026-07-12T14:32:42.557370",
-    "queued_at": "2026-07-12T14:33:07.151507",
-    "threads_post_id": "17974953525113067",
-    "posted_at": "2026-07-12T14:33:27.447749+00:00",
-    "is_mock": false,
-    "has_image": true,
-    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/capricorn.jpg",
-    "recorded_at": "2026-07-12T14:33:27.454222",
-    "hourly_stats_recorded": true
-  },
-  {
     "text": "♊ 双子座で、好きな人との縁がどこかすれ違う気がしている人へ。\n\n#占い #龍脈命術",
     "thread_posts": [
       "♊ 双子座で、好きな人との縁がどこかすれ違う気がしている人へ。\n\n#占い #龍脈命術",
@@ -22104,5 +22081,24 @@
     "has_image": true,
     "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/aries.jpg",
     "recorded_at": "2026-12-09T03:01:12.520514"
+  },
+  {
+    "text": "今週の流れを先に知っておいてほしい。\n\n【龍脈命術で見る：転換点が動く星座ランキング】\n\n🥇1位 ♌獅子座｜止まっていた流れが、一気に動き出す\n🥈2位 ♓魚座｜見えなかった縁が、静かに形になる\n🥉3位 ♈牡羊座｜踏み出した先に、転機が待っている\n🏅4位 ♎天秤座｜迷いが消えて、動ける週\n\n5位 ♊双子座｜情報が重なって、道が見えてくる\n6位 ♐射手座｜動いた分だけ、次のステージが開く\n7位 ♑山羊座｜積み上げた時間が、静かに報われ始める\n8位 ♉牡牛座｜整えた土台が、ようやく機能し始める\n9位 ♍乙女座｜手放すことで、次の流れが来る\n10位 ♋蟹座｜内側が落ち着くと、外側が変わり出す\n11位 ♒水瓶座｜独自の視点が、縁を引き寄せる\n12位 ♏蠍座｜今は深める時期。次の転換に備えておいて\n\n⚡ 龍脈命術では、転機は「いきなり来る」のではない。気の流れが整った方向から、静かに動き出す。\n\n🔮 置いた人から、今週の気の向きが変わるといいな。\n\n#占い #方位 #龍脈命術",
+    "x_text": "今週の流れを先に知っておいてほしい。\n\n他の星座はThreadsで👇\n\n#占い #時雨 #龍脈命術 #開運",
+    "theme": "転機のサイン/転換点を龍脈命術で見ると",
+    "pattern_id": "zodiac_ranking",
+    "quality_score": 7.9,
+    "attempts": 1,
+    "x_eligible": false,
+    "expires_on": "2026-12-23",
+    "persona_id": "p011",
+    "pending_at": "2026-12-09T01:11:35.105255",
+    "queued_at": "2026-12-09T01:12:16.303433",
+    "threads_post_id": "17968287045218715",
+    "posted_at": "2026-12-09T04:02:15.364487+00:00",
+    "is_mock": false,
+    "has_image": true,
+    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/aries.jpg",
+    "recorded_at": "2026-12-09T04:02:15.376867"
   }
 ]
