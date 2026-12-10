@@ -1122,6 +1122,10 @@ A・B・Cをコメントで教えて。
 - 「今の部屋の色、なんとなく選んでない？」→ ENG=0（環境設定・人称が弱い）
 → 共通した失敗: 星座なし OR 場所/モノ系 OR 呼びかけ型 OR 感情が漠然としすぎ
 
+### ★ 直近7日の使用済みフレーズ（同一・類似表現を禁止）
+{chr(10).join(f"- 「{p}」" for p in extra_hint.get("caligula_avoid_phrases", [])) or "（なし）"}
+→ 上記と同じフックフレーズ・同一テーマの繰り返しは禁止。別の角度・状態・テーマで書くこと。
+
 ### 禁止（実績から確認済み）
 - 星座マークなしで始める（汎用型 ENG=1 vs 星座型 avg=30+ → 差大）
 - 「♌ 獅子座さんへ。」のような単純な呼びかけ型（zodiac_targetとの混同）
@@ -1297,7 +1301,7 @@ A・B・Cをコメントで教えて。
 """
     elif pattern_id == "reply_magnet":
         import random as _rnd_rm
-        _rm_mode = _rnd_rm.choice(["A", "A", "B", "C"])  # A=吉方位 2/4, B=気の状態 1/4, C=悩み受付 1/4
+        _rm_mode = _rnd_rm.choice(["A", "A", "A", "C"])  # A=吉方位 3/4（ENG=51最強）, C=悩み受付 1/4（ENG=23）; Bモード廃止（低パフォーム）
         _rm_closing_variants = [
             f"できる限り全員に返信する。気軽に書いてみて 🔮",
             f"できる限り全員に返信するよ。コメント待ってる 🐉",
@@ -1314,7 +1318,7 @@ A・B・Cをコメントで教えて。
 
 ### モード: {"A（吉方位返信型）" if _rm_mode == "A" else "B（気の状態診断型）" if _rm_mode == "B" else "C（お悩み受付型）"}
 
-{"**Aモード**: 「星座か生年月日をコメントに書いてくれたら、今の吉方位を返信するよ」。低ハードルで参加しやすい。冒頭は「今の吉方位、知りたい人いる？」など軽い問いかけで始める。" if _rm_mode == "A" else "**Bモード**: 「今の気持ちをひとことコメントしてくれたら、今の気の流れを返信するよ」。絵文字1文字でもOKという最低ハードル設計。冒頭は「今、自分の気の流れを知りたい人いる？」などで始める。" if _rm_mode == "B" else "**Cモード**: 「今悩んでいることをひとことコメントしてくれたら、龍脈命術の視点から返信するよ」。仕事・恋愛・お金・タイミングなど何でもOK。冒頭は「今、気になってることある？」など広いフックで始める。"}
+{"**Aモード（最強 ENG=51 R=15実績）**: 「星座か生年月日をコメントに書いてくれたら、今の吉方位を返信するよ」。低ハードルで参加しやすい。冒頭は「今の吉方位、知りたい人いる？」など軽い問いかけで始める。\n  ★ 禁止: 「恋愛の吉方位」テーマ（ENG=2 R=0 最低実績）。通常の吉方位・仕事運・金運テーマで書くこと。" if _rm_mode == "A" else "**Cモード（ENG=23 R=7実績）**: 「今悩んでいることをひとことコメントしてくれたら、龍脈命術の視点から返信するよ」。仕事・お金・タイミングなど何でもOK。冒頭は「今、気になってることある？」など広いフックで始める。\n  ★ 禁止: 恋愛特化の問いかけ（恋愛テーマはranking系との相性が良く、reply_magnetでは弱い）。"}
 
 ### 末尾CTA（必須）
 「{_rm_closing}」
@@ -1662,11 +1666,12 @@ NG: 🔮 vs 🐉（どちらもブランドシンボルで対になっていな�
 """
     elif pattern_id == "shigure_voice":
         import random as _rnd_sv
-        _sv_mode = _rnd_sv.choice(["discovery", "discovery", "confession", "question"])
+        # discovery型が最強（ENG=13 V=817 vs confession/question avg=7-11）
+        # 「普段は外に出さない話をする」「鑑定でしか話していないことを、今週だけここに書く」が強い
+        _sv_mode = _rnd_sv.choice(["discovery", "discovery", "discovery", "confession"])
         _sv_guide = {
-            "discovery":  "「1000人以上鑑定してわかったこと」「最近よく思うこと」から始まる発見語り型。変わった人と変わらなかった人の違い・方位を整えた時に起きること・鑑定で一番多く見てきたパターンなど、時雨の目から見た真実を語る。具体的な観察ベース。数字（「1000人以上」「何百人」）を入れてリアリティを出す。",
+            "discovery":  "★最強モード（ENG=13 V=817実績）: 「普段は外に出さない話をする。」「鑑定でしか話していないことを、今週だけここに書く。」から始まる内部情報開示型。\n  → 「有料鑑定を受けた方に毎回必ず伝えていること」型は禁止（ENG=7-11止まり）。\n  → 「普段は外に出さない話をする」「外には出してこなかった話だ」「ここだけの話」という「限定公開感」が必須。\n  変わった人と変わらなかった人の違い・方位を整えた時に起きること・鑑定で一番多く見てきたパターンなど、時雨の目から見た真実を語る。数字（「1000人以上」「何百人」）を入れてリアリティを出す。",
             "confession": "「正直に言うと」「ずっと言いたかったけど」から始まる本音告白型。占い師として感じていること・信じてもらえない時の本音・龍脈命術に出会った経緯・懐疑的な人に向けて伝えたいこと。時雨のキャラクターへの信頼感を作る。弱さや迷いも正直に書いていい。",
-            "question":   "「一つ聞いてもいい？」「ちょっと考えてほしいことがある」から始まる静かな問いかけ型。読者の当たり前・固定観念を3〜5行で揺さぶる問いを立てる。答えは提示しない。読者が自分で考えたくなる設計。",
         }[_sv_mode]
         pattern_extra = f"""
 ## 占術家の正直語り型の追加ルール
@@ -2870,9 +2875,23 @@ def run(batch_size: int = 5) -> dict:
     rejected = 0
     details = []
 
-    # バッチ内パターン使用カウント（pattern_id + daily_limit の1日制限に使用）
+    # パターン使用カウント: キュー内の実績で初期化（複数バッチ実行時のdaily_limit正確制御）
+    # → zodiac_rankingがキューに1件あれば次のバッチで選ばれなくなる
     batch_pid_counts: dict = {}
+    for _qi in current_queue:
+        _qi_pid = _qi.get("pattern_id", "")
+        if _qi_pid:
+            batch_pid_counts[_qi_pid] = batch_pid_counts.get(_qi_pid, 0) + 1
+    for _qi in current_pending:
+        _qi_pid = _qi.get("pattern_id", "")
+        if _qi_pid:
+            batch_pid_counts[_qi_pid] = batch_pid_counts.get(_qi_pid, 0) + 1
+
     excluded_pids: set = set()
+    for _ip in knowledge["patterns"]:
+        _ip_id = _ip.get("id", "")
+        if _ip_id and batch_pid_counts.get(_ip_id, 0) >= _ip.get("daily_limit", 99):
+            excluded_pids.add(_ip_id)
     # バッチ内で既に使った星座（同バッチ内での重複を防ぐ）
     batch_used_zodiacs: list = []
 
@@ -2924,6 +2943,22 @@ def run(batch_size: int = 5) -> dict:
                 if pattern.get("id") == "caligula":
                     # caligula専用: 直近14日の使用済み星座を除外（12星座フルローテーション強制）
                     _recent_zodiac_used = _get_recent_caligula_signs(history, days=14)
+                    # 直近7日のcaligulaフレーズを収集（テーマ重複回避用）
+                    from datetime import timezone as _tz_cali, timedelta as _td_cali
+                    _cali_cutoff = datetime.now(timezone(timedelta(hours=9))) - timedelta(days=7)
+                    _cali_recent_phrases = []
+                    for _ch in history[-100:]:
+                        if _ch.get("pattern_id") != "caligula":
+                            continue
+                        try:
+                            _ch_ts = datetime.fromisoformat(_ch.get("posted_at","")).astimezone(timezone(timedelta(hours=9)))
+                        except Exception:
+                            continue
+                        if _ch_ts >= _cali_cutoff:
+                            _ch_text = _ch.get("text", "")[:60]
+                            if _ch_text:
+                                _cali_recent_phrases.append(_ch_text)
+                    extra_hint["caligula_avoid_phrases"] = _cali_recent_phrases[-8:]
                 else:
                     _recent_zodiac_used = _get_recent_zodiac_signs_any(history, hours=24 * 7)
                 _zodiac_val = _pick_zodiac(exclude=_recent_zodiac_used + _queue_zodiacs_cali + batch_used_zodiacs)
