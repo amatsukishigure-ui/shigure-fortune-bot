@@ -22204,14 +22204,15 @@
     "expires_on": "2026-12-17",
     "pending_at": "2026-12-03T11:06:40.608315",
     "queued_at": "2026-12-03T11:06:53.087479",
-    "threads_post_id": "18133909084892827",
-    "posted_at": "2026-12-13T01:02:22.201061+00:00",
+    "threads_post_id": "18177866038456470",
+    "posted_at": "2026-12-13T00:57:09.503711+00:00",
     "is_mock": false,
-    "has_image": false,
+    "has_image": true,
+    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/aquarius.jpg",
     "thread_post_ids": [
-      "18133909084892827",
-      "17945277060402054"
+      "18177866038456470",
+      "18119679116046756"
     ],
-    "recorded_at": "2026-12-13T01:02:22.214429"
+    "recorded_at": "2026-12-13T00:57:09.514010"
   }
 ]
