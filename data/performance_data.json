@@ -16348,7 +16348,7 @@
     "fetched_at": "2026-12-13T15:08:15.674536"
   },
   {
-    "views": 0,
+    "views": 4160,
     "likes": 46,
     "replies": 9,
     "reposts": 0,
@@ -16356,21 +16356,21 @@
     "shares": 0,
     "pattern_id": "zodiac_deep",
     "post_id": "17915809914666984",
-    "fetched_at": "2026-12-14T05:24:09.908673"
+    "fetched_at": "2026-12-15T03:14:35.150797"
   },
   {
-    "views": 0,
+    "views": 348,
     "likes": 9,
-    "replies": 4,
+    "replies": 5,
     "reposts": 0,
     "quotes": 0,
     "shares": 0,
     "pattern_id": "zodiac_deep",
     "post_id": "18177866038456470",
-    "fetched_at": "2026-12-14T05:24:11.341041"
+    "fetched_at": "2026-12-15T03:14:35.527670"
   },
   {
-    "views": 0,
+    "views": 39,
     "likes": 6,
     "replies": 3,
     "reposts": 0,
@@ -16378,10 +16378,10 @@
     "shares": 0,
     "pattern_id": "reply_magnet",
     "post_id": "18151948636499702",
-    "fetched_at": "2026-12-14T05:24:12.051536"
+    "fetched_at": "2026-12-15T03:14:35.704452"
   },
   {
-    "views": 0,
+    "views": 4494,
     "likes": 51,
     "replies": 2,
     "reposts": 0,
@@ -16389,6 +16389,105 @@
     "shares": 0,
     "pattern_id": "zodiac_deep",
     "post_id": "18162612298516656",
-    "fetched_at": "2026-12-14T05:24:13.123400"
+    "fetched_at": "2026-12-15T03:14:36.272063"
+  },
+  {
+    "views": 2394,
+    "likes": 50,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "18652670542030457",
+    "fetched_at": "2026-12-15T03:14:36.613557"
+  },
+  {
+    "views": 1161,
+    "likes": 13,
+    "replies": 8,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "17921511243265688",
+    "fetched_at": "2026-12-15T03:14:36.965833"
+  },
+  {
+    "views": 299,
+    "likes": 6,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "coconala_monitor",
+    "post_id": "18003382677033179",
+    "fetched_at": "2026-12-15T03:14:37.321175"
+  },
+  {
+    "views": 41,
+    "likes": 2,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "18026128406939365",
+    "fetched_at": "2026-12-15T03:14:37.694502"
+  },
+  {
+    "views": 48,
+    "likes": 9,
+    "replies": 6,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18108149657531693",
+    "fetched_at": "2026-12-15T03:14:37.894483"
+  },
+  {
+    "views": 20,
+    "likes": 2,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "caligula",
+    "post_id": "17921152287515142",
+    "fetched_at": "2026-12-15T03:14:38.389123"
+  },
+  {
+    "views": 144,
+    "likes": 4,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "17870155605695848",
+    "fetched_at": "2026-12-15T03:14:38.772705"
+  },
+  {
+    "views": 990,
+    "likes": 8,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "17929340418448356",
+    "fetched_at": "2026-12-15T03:14:39.276265"
+  },
+  {
+    "views": 42,
+    "likes": 4,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18194043505420593",
+    "fetched_at": "2026-12-15T03:14:39.435780"
   }
 ]
