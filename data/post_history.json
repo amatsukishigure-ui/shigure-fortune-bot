@@ -1,28 +1,5 @@
 [
   {
-    "text": "有料鑑定を受けた方に毎回話していることを、今夜だけここに出す。\n\nテーマは「転機を見逃す人の共通点」。\n\n意志が弱いわけじゃない。タイミングが悪いわけでもない。\n\n止まっている理由は──向きにある。\n\n#占い #吉方位 #開運",
-    "thread_posts": [
-      "有料鑑定を受けた方に毎回話していることを、今夜だけここに出す。\n\nテーマは「転機を見逃す人の共通点」。\n\n意志が弱いわけじゃない。タイミングが悪いわけでもない。\n\n止まっている理由は──向きにある。\n\n#占い #吉方位 #開運",
-      "龍脈命術で1000人以上を見てきて、転機を逃し続ける人にほぼ全員、同じ問題があった。\n\n気の流れが変わる瞬間は、必ず「方位の切り替わり」と重なっている。\nその瞬間に、向かっている方向が吉方位とズレていると、気の波に乗れない。波は来ているのに、体ごと横を向いている状態だ。\n\n龍脈命術は「当てる占い」じゃなく、今いる場所と向かう方向を読む占い。\nだから転機を「待つ」より「向く」ことで動けるようになる。\n\nこれを知ってしまうと、止まっていた理由がわかる。\n\n#占い #吉方位 #開運",
-      "知ってしまった以上、気づかなかったふりはできない。\n\n自分の今の方位と、転機のタイミングを確かめたい方は鑑定で見ます。\n▷ https://coconala.com/services/4292937?ref=threads\n\n#占い #吉方位 #開運"
-    ],
-    "theme": "開運日/天赦日と吉方位",
-    "pattern_id": "harm_revelation",
-    "quality_score": 0.0,
-    "attempts": 1,
-    "is_thread": true,
-    "thread_count": 3,
-    "pending_at": "2026-07-18T02:44:14.921997",
-    "queued_at": "2026-07-18T02:44:48.422403",
-    "threads_post_id": "17953909644192722",
-    "posted_at": "2026-07-18T02:45:27.361618+00:00",
-    "is_mock": false,
-    "has_image": true,
-    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/brand/crystal_zodiac.jpg",
-    "recorded_at": "2026-07-18T02:45:27.369152",
-    "hourly_stats_recorded": true
-  },
-  {
     "text": "今夜の空と方位が重なる夜、気づいた人だけ受け取ってください。\n\n#占い #吉方位 #開運",
     "thread_posts": [
       "今夜の空と方位が重なる夜、気づいた人だけ受け取ってください。\n\n#占い #吉方位 #開運",
@@ -22319,5 +22296,32 @@
     "has_image": true,
     "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/taurus.jpg",
     "recorded_at": "2026-12-16T02:49:15.109637"
+  },
+  {
+    "text": "♓魚座さん、鑑定で一番多い相談を教える。\n\n「頑張っているのに、なぜか前に進めない気がして」\n\nほぼ毎回、同じ言葉が出てくる。\n\n#占い #龍脈命術",
+    "thread_posts": [
+      "♓魚座さん、鑑定で一番多い相談を教える。\n\n「頑張っているのに、なぜか前に進めない気がして」\n\nほぼ毎回、同じ言葉が出てくる。\n\n#占い #龍脈命術",
+      "♓魚座さんからよく聞く言葉がある。\n\n「努力はしているんですが、なぜか変わらなくて」\n\n龍脈命術で何百人も見てきた。答えはいつも同じだった。頑張り方の問題じゃない。向きの問題だ。\n\n魚座は気の流れに対して敏感な星座だ。だから「なんか違う」と感じる感覚は正しい。ただ、その感覚を「自分の弱さ」として処理してしまう人が多い。違う。方位がズレているサインだ。\n\n⚡ 動けないのはあなたのせいじゃない。向きが合っていないだけだ。\n\n心当たりある？\n\n#龍脈命術 #方位"
+    ],
+    "theme": "時雨の世界観/鑑定で一番多い相談と、時雨の答え",
+    "pattern_id": "ryumyaku_insight",
+    "quality_score": 0.0,
+    "attempts": 1,
+    "is_thread": true,
+    "thread_count": 2,
+    "zodiac_boost": "♓魚座",
+    "expires_on": "2026-12-22",
+    "pending_at": "2026-12-08T01:08:33.965901",
+    "queued_at": "2026-12-08T01:08:57.483257",
+    "threads_post_id": "18003793335045557",
+    "posted_at": "2026-12-16T04:09:46.377329+00:00",
+    "is_mock": false,
+    "has_image": true,
+    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/pisces.jpg",
+    "thread_post_ids": [
+      "18003793335045557",
+      "18145055743623894"
+    ],
+    "recorded_at": "2026-12-16T04:09:46.390163"
   }
 ]
