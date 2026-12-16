@@ -16489,5 +16489,104 @@
     "pattern_id": "zodiac_ranking",
     "post_id": "18194043505420593",
     "fetched_at": "2026-12-15T03:14:39.435780"
+  },
+  {
+    "views": 37,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_target",
+    "post_id": "18461710717192030",
+    "fetched_at": "2026-12-16T12:56:19.954415"
+  },
+  {
+    "views": 2944,
+    "likes": 38,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_deep",
+    "post_id": "18123501629055344",
+    "fetched_at": "2026-12-16T12:56:20.718854"
+  },
+  {
+    "views": 36,
+    "likes": 3,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18364485646221411",
+    "fetched_at": "2026-12-16T12:56:21.013887"
+  },
+  {
+    "views": 44,
+    "likes": 4,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "coconala_monitor",
+    "post_id": "18099998924166594",
+    "fetched_at": "2026-12-16T12:56:21.694283"
+  },
+  {
+    "views": 33,
+    "likes": 1,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "caution_rank",
+    "post_id": "17954363286367723",
+    "fetched_at": "2026-12-16T12:56:22.622194"
+  },
+  {
+    "views": 70,
+    "likes": 4,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "zodiac_ranking",
+    "post_id": "18134436037883282",
+    "fetched_at": "2026-12-16T12:56:23.058372"
+  },
+  {
+    "views": 73,
+    "likes": 1,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "fuusui_tip",
+    "post_id": "18158086933538448",
+    "fetched_at": "2026-12-16T12:56:23.422525"
+  },
+  {
+    "views": 112,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "ryumyaku_insight",
+    "post_id": "18082950323757252",
+    "fetched_at": "2026-12-16T12:56:24.450978"
+  },
+  {
+    "views": 70,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "daily_energy",
+    "post_id": "18013924137007107",
+    "fetched_at": "2026-12-16T12:56:24.875654"
   }
 ]
