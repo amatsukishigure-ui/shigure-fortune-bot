@@ -31,3 +31,14 @@ else:
     })
     err_path.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
     raise SystemExit(1)
+
+# 投稿が長時間止まっていないか
+history = json.loads(pathlib.Path("data/post_history.json").read_text(encoding="utf-8"))
+last = max(datetime.datetime.fromisoformat(h["posted_at"]) for h in history if h.get("posted_at"))
+if last.tzinfo is None:
+    last = last.replace(tzinfo=datetime.timezone.utc)
+hours = (datetime.datetime.now(datetime.timezone.utc) - last).total_seconds() / 3600
+if hours > 14:
+    print(f"ERROR: 最後の投稿から{hours:.0f}時間経過しています")
+    raise SystemExit(1)
+print(f"最後の投稿: {hours:.1f}時間前")

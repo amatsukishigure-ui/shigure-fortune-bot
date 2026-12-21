@@ -1300,7 +1300,7 @@ A・B・Cをコメントで教えて。
 """
     elif pattern_id == "reply_magnet":
         import random as _rnd_rm
-        _rm_mode = _rnd_rm.choice(["A", "A", "A", "C"])  # A=吉方位 3/4（ENG=51最強）, C=悩み受付 1/4（ENG=23）; Bモード廃止（低パフォーム）
+        _rm_mode = _rnd_rm.choice(["A", "A", "N", "C"])  # A=吉方位 3/4（ENG=51最強）, C=悩み受付 1/4（ENG=23）; Bモード廃止（低パフォーム）
         _rm_closing_variants = [
             f"できる限り全員に返信する。気軽に書いてみて 🔮",
             f"できる限り全員に返信するよ。コメント待ってる 🐉",
@@ -1327,6 +1327,14 @@ A・B・Cをコメントで教えて。
 - URLは不要（コメント誘導に集中）
 - 80〜120字。短く明快に
 - コメントへのハードルを可能な限り下げる言葉を使う（「気軽に」「1行でOK」「絵文字だけでもいい」）{_rm_upsell_text}
+"""
+        if _rm_mode == "N":
+            pattern_extra = f"""
+## 全員返信キャンペーン型（番号で答える）の追加ルール（80〜120字）
+- 冒頭は「今いちばん気になるのはどれ？」のような軽い問いかけ
+- 選択肢は必ずこの3行: 「1 仕事」「2 恋愛」「3 お金」
+- 「番号だけコメントしてくれたら、できる限り全員に返信するよ」を必ず入れる
+- 末尾は「{_rm_closing}」、URLは入れない
 """
     elif pattern_id in ("emoji_comment", "type_quiz"):
         import random as _rnd_ec

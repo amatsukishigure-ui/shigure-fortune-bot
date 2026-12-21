@@ -21,7 +21,7 @@ import json
 import pathlib
 import sys
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 BASE = pathlib.Path(__file__).parent.parent
@@ -32,6 +32,18 @@ def load_json(path, default=None):
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
     return default if default is not None else {}
+
+
+def set_week(line_adds: int, orders: int):
+    """今週(月曜始まり・JST)の実績を上書き記録する"""
+    log_path = DATA / "conversion_log.json"
+    log = load_json(log_path, {"entries": []})
+    today = datetime.now(timezone(timedelta(hours=9)))
+    week = (today - timedelta(days=today.weekday())).strftime("%Y-%m-%d")
+    log["entries"] = [e for e in log["entries"] if e.get("week_start") != week]
+    log["entries"].append({"week_start": week, "line_adds": line_adds, "coconala_orders": orders, "note": ""})
+    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"記録: 週{week} LINE追加={line_adds} 注文={orders}")
 
 
 def add_entry():

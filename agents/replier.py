@@ -42,6 +42,28 @@ _CONSULT_KEYWORDS = {
 }
 
 
+# 命に関わる訴え: AIで生成せず定型文で相談窓口を案内する
+_CRISIS_KEYWORDS = ("死にたい", "しにたい", "消えたい", "死のう", "自殺", "自傷", "リストカット",
+                    "生きていたくない", "生きるのがつら", "生きるのが辛", "生きてる意味")
+# つらさの訴え: 販売・LINEへの誘導を一切入れない
+_DISTRESS_KEYWORDS = ("辛い", "辛く", "つらい", "つらく", "苦しい", "苦しく", "限界", "絶望",
+                      "鬱", "うつ病", "眠れない", "泣い", "泣き", "生活できない", "借金")
+
+_CRISIS_REPLY = (
+    "書いてくれてよかった。ひとりで抱えないでほしい。\n"
+    "これは占いよりも先に、人と直接話してほしいことだよ。\n"
+    "よりそいホットライン 0120-279-338（24時間・無料）"
+)
+
+
+def _is_crisis(text: str) -> bool:
+    return any(kw in text for kw in _CRISIS_KEYWORDS)
+
+
+def _is_distressed(text: str) -> bool:
+    return _is_crisis(text) or any(kw in text for kw in _DISTRESS_KEYWORDS)
+
+
 def _has_consult_signal(text: str) -> bool:
     return any(kw in text for kw in _CONSULT_KEYWORDS)
 
@@ -269,6 +291,10 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
     短く（60〜130字）、押しつけがましくなく、温かく。
     悩みキーワードがあれば自然に鑑定へ誘導する。
     """
+    if _is_crisis(comment_text):
+        return _CRISIS_REPLY
+    distressed = _is_distressed(comment_text)
+
     # card_pick: A/B/C コメントには専用返信
     if pattern_id == "card_pick":
         choice = _is_card_pick_comment(comment_text)
@@ -276,7 +302,7 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
             return _generate_card_pick_reply(choice, comment_text, profile)
 
     # hesitation_break: 踏み切れない理由 A/B/C には専用返信
-    if pattern_id == "hesitation_break":
+    if pattern_id == "hesitation_break" and not distressed:
         choice = _is_hesitation_comment(comment_text)
         if choice:
             return _generate_hesitation_reply(choice, profile)
@@ -292,6 +318,14 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
         if has_signal
         else "- 鑑定への直接誘導は不要（自然な会話の中で信頼を積む）"
     )
+
+    if distressed:
+        cta_rule = (
+            "- 相手はつらさを訴えている。鑑定・LINE・有料サービスの案内やURLは絶対に入れない\n"
+            "- 運気や方位の話で原因を決めつけず、まず気持ちを受け止める。不安をあおらない"
+        )
+    if pattern_id == "reply_magnet":
+        cta_rule += "\n- コメントが番号だけなら、元の投稿のその番号の選択肢を選んだものとして返す"
 
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
@@ -413,6 +447,12 @@ def _generate_closing_reply(
     コメントタイプに関わらず常にCVCTAを含める。
     LINE / Coconala を交互に誘導し、どちらの経路のCVが高いか計測する。
     """
+    if _is_distressed(nested_comment) or _is_distressed(original_comment):
+        # 販売誘導なしの返信にする（過去のコメントのつらさも引き継ぐ）
+        if _is_crisis(nested_comment) or _is_crisis(original_comment):
+            return _CRISIS_REPLY
+        return _generate_reply(f"{original_comment}\n{nested_comment}", post_text, profile)
+
     comment_type = _classify_nested_comment(nested_comment)
     dest_label, dest_url = _get_closing_cv_destination(profile)
 

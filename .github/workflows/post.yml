@@ -126,37 +126,6 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
 
-      - name: token health check (Sunday 08:00 JST = UTC 23:00)
-        if: github.event_name == 'schedule'
-        run: |
-          HOUR_UTC=$(date -u +%H)
-          DOW=$(date -u +%u)
-          if [ "$HOUR_UTC" = "23" ] && [ "$DOW" = "7" ]; then
-            echo "Checking Threads token validity..."
-            python scripts/check_token.py
-          fi
-        env:
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-
-      - name: refresh Threads token (weekly, Sun 00:00 UTC = 09:00 JST)
-        if: github.event_name == 'schedule'
-        env:
-          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
-          GH_TOKEN: ${{ secrets.GH_PAT }}
-        run: |
-          HOUR_UTC=$(date -u +%H)
-          DOW=$(date -u +%u)  # 7=Sun
-          if [ "$HOUR_UTC" = "0" ] && [ "$DOW" = "7" ]; then
-            echo "🔄 Threads token 週次 refresh (60日延長)..."
-            NEW_TOKEN=$(python scripts/refresh_token.py)
-            if [ $? -eq 0 ] && [ -n "$NEW_TOKEN" ]; then
-              echo "$NEW_TOKEN" | gh secret set THREADS_ACCESS_TOKEN --repo amatsukishigure-ui/shigure-fortune-bot
-              echo "✅ GitHub Secret THREADS_ACCESS_TOKEN を更新しました"
-            else
-              echo "⚠️ token refresh 失敗 — 手動更新が必要です"
-            fi
-          fi
-
       - name: weight update (Mon/Thu/Sun 21:00 JST = UTC 12:00)
         if: github.event_name == 'schedule'
         run: |
@@ -183,3 +152,26 @@ jobs:
             git merge -X theirs origin/master --no-edit -m "bot: re-merge state (attempt $_i)" || true
           done
           $PUSH_OK || echo "🚨 state push 3回失敗 — 次回実行で重複投稿が起きる可能性あり"
+
+      # 保存の後に置く: ここで失敗しても投稿履歴は失われない
+      - name: refresh Threads token (Mon/Thu 11:00 JST)
+        if: github.event.schedule == '0 2 * * *'
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          DOW=$(date -u +%u)
+          if [ "$DOW" = "1" ] || [ "$DOW" = "4" ]; then
+            NEW_TOKEN=$(python scripts/refresh_token.py)
+            test -n "$NEW_TOKEN"
+            echo "::add-mask::$NEW_TOKEN"
+            echo "$NEW_TOKEN" | gh secret set THREADS_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+            echo "✅ THREADS_ACCESS_TOKEN を更新しました"
+          fi
+
+      # 失敗するとGitHubから通知が届く
+      - name: health check
+        if: always() && github.event_name == 'schedule'
+        env:
+          THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+        run: python scripts/check_token.py

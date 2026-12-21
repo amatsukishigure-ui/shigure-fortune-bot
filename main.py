@@ -451,6 +451,10 @@ COMMANDS = {
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if cmd == "log_conversion":  # 例: log_conversion 3 1（今週のLINE追加数・注文数）
+        from scripts.conversion_report import set_week
+        set_week(int(sys.argv[2]), int(sys.argv[3]))
+        sys.exit(0)
     func = COMMANDS.get(cmd)
     if func is None:
         print(f"Unknown command: {cmd}")

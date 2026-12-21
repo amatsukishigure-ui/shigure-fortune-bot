@@ -50,6 +50,28 @@ def _fetch_metrics(post_id: str) -> dict | None:
         return None
 
 
+def _count_others_replies(post_id: str) -> int | None:
+    """bot自身の返信を除いたコメント数（取得できなければNone）"""
+    try:
+        me = requests.get(f"{THREADS_API_BASE}/me", params={
+            "fields": "username", "access_token": THREADS_ACCESS_TOKEN}, timeout=10)
+        me.raise_for_status()
+        own = me.json()["username"]
+        url = f"{THREADS_API_BASE}/{post_id}/conversation"
+        params = {"fields": "username", "limit": 100, "access_token": THREADS_ACCESS_TOKEN}
+        count = 0
+        while url:
+            resp = requests.get(url, params=params, timeout=10)
+            resp.raise_for_status()
+            body = resp.json()
+            count += sum(1 for r in body.get("data", []) if r.get("username") != own)
+            url, params = body.get("paging", {}).get("next"), None
+        return count
+    except Exception as e:
+        print(f"  コメント数取得エラー [{post_id}]: {e}")
+        return None
+
+
 def _should_fetch(post: dict) -> bool:
     """フェッチ対象かどうか判定（投稿24時間以上経過 & まだ取得していない）"""
     if not post.get("threads_post_id"):
@@ -113,6 +135,10 @@ def run() -> dict:
                 if k != "pattern_id" and isinstance(v, (int, float)):
                     aggregated[k] = aggregated.get(k, 0) + v
         metrics = aggregated
+        if metrics and THREADS_ACCESS_TOKEN:
+            others = _count_others_replies(post_id)
+            if others is not None:
+                metrics["replies"] = others
         if metrics:
             pid = pattern_id_map.get(post_id, "")
             if pid:
