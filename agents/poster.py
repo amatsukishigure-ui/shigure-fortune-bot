@@ -298,23 +298,27 @@ def _post_comment(post_id: str, text: str) -> dict:
         return {"success": True, "comment_id": f"mock_comment_{int(time.time())}"}
 
     # コメントもThreads APIで投稿（返信として）
-    container_url = f"{THREADS_API_BASE}/{THREADS_USER_ID}/threads"
-    resp = requests.post(container_url, data={
+    def _post_with_retry(path: str, data: dict) -> str:
+        # 投稿・コンテナの準備が整う前は失敗するため待って再試行
+        for _ in range(3):
+            time.sleep(5)
+            resp = requests.post(f"{THREADS_API_BASE}/{THREADS_USER_ID}/{path}", data=data)
+            if resp.ok:
+                return resp.json().get("id")
+            print(f"  ⚠️ コメント{path}失敗 HTTP{resp.status_code}: {resp.text[:200]}")
+        resp.raise_for_status()
+
+    container_id = _post_with_retry("threads", {
         "media_type": "TEXT",
         "text": text,
         "reply_to_id": post_id,
         "access_token": THREADS_ACCESS_TOKEN,
     })
-    resp.raise_for_status()
-    container_id = resp.json().get("id")
-
-    publish_url = f"{THREADS_API_BASE}/{THREADS_USER_ID}/threads_publish"
-    resp = requests.post(publish_url, data={
+    comment_id = _post_with_retry("threads_publish", {
         "creation_id": container_id,
         "access_token": THREADS_ACCESS_TOKEN,
     })
-    resp.raise_for_status()
-    return {"success": True, "comment_id": resp.json().get("id")}
+    return {"success": True, "comment_id": comment_id}
 
 
 _SELF_REPLY_VARIANTS = [
