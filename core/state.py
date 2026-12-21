@@ -6,7 +6,7 @@ JSON状態管理モジュール
 
 import json
 import time
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 import sys
@@ -18,7 +18,7 @@ from config import (
     RESEARCH_FILE, ERROR_LOG_FILE, KILL_SWITCH_FILE, DATA_DIR,
     X_QUEUE_FILE,
     FOLLOWER_HISTORY_FILE, REPLIED_COMMENTS_FILE, OUR_REPLY_IDS_FILE,
-    HOURLY_STATS_FILE,
+    HOURLY_STATS_FILE, POST_PATTERNS_FILE,
 )
 
 
@@ -70,29 +70,50 @@ def clean_expired_queue() -> int:
     return removed
 
 
+def _capped_patterns() -> set:
+    """今日(JST)すでにdaily_limit回投稿したパターンID"""
+    jst = timezone(timedelta(hours=9))
+    today = datetime.now(jst).date()
+    counts: dict = {}
+    for h in load_history(limit=100):
+        try:
+            posted = datetime.fromisoformat(h["posted_at"])
+        except (KeyError, ValueError):
+            continue
+        if posted.tzinfo is None:
+            posted = posted.replace(tzinfo=timezone.utc)
+        if posted.astimezone(jst).date() == today:
+            pid = h.get("pattern_id")
+            counts[pid] = counts.get(pid, 0) + 1
+    limits = {p.get("id"): p.get("daily_limit", 99) for p in load_json(POST_PATTERNS_FILE, default=[])}
+    return {pid for pid, n in counts.items() if n >= limits.get(pid, 99)}
+
+
 def dequeue_post() -> dict | None:
     """キューから次の投稿を取り出す（期限切れは自動スキップ）"""
     queue = load_queue()
     if not queue:
         return None
     today = datetime.now().date().isoformat()
-    # 期限切れを飛ばして最初の有効な投稿を取り出す
-    valid_idx = next(
-        (i for i, p in enumerate(queue) if p.get("expires_on", "9999-99-99") >= today),
+    capped = _capped_patterns()
+    # 期限切れと本日上限に達したパターンを飛ばして最初の投稿を取り出す
+    idx = next(
+        (i for i, p in enumerate(queue)
+         if p.get("expires_on", "9999-99-99") >= today
+         and p.get("pattern_id") not in capped),
         None,
     )
-    if valid_idx is None:
+    if idx is None:
         return None
-    if valid_idx > 0:
-        print(f"⏭ 期限切れ {valid_idx}件をスキップ")
-        queue = queue[valid_idx:]
-    post = queue.pop(0)
+    post = queue.pop(idx)
     save_queue(queue)
     return post
 
 
 def dequeue_by_pattern(pattern_id: str) -> dict | None:
     """指定パターンIDのキュー先頭アイテムを優先取り出し（なければNone）"""
+    if pattern_id in _capped_patterns():
+        return None
     queue = load_queue()
     today = datetime.now().date().isoformat()
     idx = next(

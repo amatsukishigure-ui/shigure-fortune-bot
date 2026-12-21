@@ -81,7 +81,17 @@ def _get_replies(thread_id: str) -> list:
                 print("  ⚠️  アクセストークンに threads_read_replies 権限が必要です")
                 return []
             return []
-        return resp.json().get("data", [])
+        body = resp.json()
+        replies = body.get("data", [])
+        next_url = body.get("paging", {}).get("next")
+        while next_url:  # 2ページ目以降も読まないと返信漏れが出る
+            page = requests.get(next_url, timeout=10)
+            if not page.ok:
+                break
+            body = page.json()
+            replies += body.get("data", [])
+            next_url = body.get("paging", {}).get("next")
+        return replies
     except Exception as e:
         print(f"  返信取得エラー [{thread_id}]: {e}")
         return []
