@@ -4,6 +4,12 @@ import pathlib
 import datetime
 import requests
 
+crisis = pathlib.Path("crisis_flag.txt")
+if crisis.exists():
+    print("ERROR: 命に関わる言葉のコメントがあります。自動返信していないので確認してください")
+    print(crisis.read_text(encoding="utf-8"))
+    raise SystemExit(1)
+
 token = os.environ.get("THREADS_ACCESS_TOKEN", "")
 if not token:
     print("WARN: THREADS_ACCESS_TOKEN not set")

@@ -9,6 +9,7 @@
 
 import json
 import random
+from pathlib import Path
 import time
 import requests
 from datetime import datetime, timedelta
@@ -42,18 +43,15 @@ _CONSULT_KEYWORDS = {
 }
 
 
-# 命に関わる訴え: AIで生成せず定型文で相談窓口を案内する
+# 命に関わる訴え: 自動返信せず本人が返せるように知らせる
 _CRISIS_KEYWORDS = ("死にたい", "しにたい", "消えたい", "死のう", "自殺", "自傷", "リストカット",
                     "生きていたくない", "生きるのがつら", "生きるのが辛", "生きてる意味")
-# つらさの訴え: 販売・LINEへの誘導を一切入れない
+# つらさの訴え: 有料サービスは出さずLINEの無料相談へ案内する
 _DISTRESS_KEYWORDS = ("辛い", "辛く", "つらい", "つらく", "苦しい", "苦しく", "限界", "絶望",
                       "鬱", "うつ病", "眠れない", "泣い", "泣き", "生活できない", "借金")
 
-_CRISIS_REPLY = (
-    "書いてくれてよかった。ひとりで抱えないでほしい。\n"
-    "これは占いよりも先に、人と直接話してほしいことだよ。\n"
-    "よりそいホットライン 0120-279-338（24時間・無料）"
-)
+# コミットしないファイル。あれば check_token.py が実行を失敗にして通知する
+_CRISIS_FLAG_FILE = Path(__file__).parent.parent / "crisis_flag.txt"
 
 
 def _is_crisis(text: str) -> bool:
@@ -62,6 +60,15 @@ def _is_crisis(text: str) -> bool:
 
 def _is_distressed(text: str) -> bool:
     return _is_crisis(text) or any(kw in text for kw in _DISTRESS_KEYWORDS)
+
+
+def _hold_if_crisis(comment_id: str, text: str, username: str) -> bool:
+    if not _is_crisis(text):
+        return False
+    with open(_CRISIS_FLAG_FILE, "a", encoding="utf-8") as f:
+        f.write(f"@{username} のコメント（ID {comment_id}）\n")
+    mark_comment_replied(comment_id)
+    return True
 
 
 def _has_consult_signal(text: str) -> bool:
@@ -291,8 +298,6 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
     短く（60〜130字）、押しつけがましくなく、温かく。
     悩みキーワードがあれば自然に鑑定へ誘導する。
     """
-    if _is_crisis(comment_text):
-        return _CRISIS_REPLY
     distressed = _is_distressed(comment_text)
 
     # card_pick: A/B/C コメントには専用返信
@@ -321,7 +326,8 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
 
     if distressed:
         cta_rule = (
-            "- 相手はつらさを訴えている。鑑定・LINE・有料サービスの案内やURLは絶対に入れない\n"
+            f"- 相手はつらさを訴えている。最後に「よかったらLINEで話を聞かせてね（相談は無料） {line_url}」のように、やさしくLINEへ案内する\n"
+            "- 鑑定の料金・有料サービス・Coconalaの案内は入れない\n"
             "- 運気や方位の話で原因を決めつけず、まず気持ちを受け止める。不安をあおらない"
         )
     if pattern_id == "reply_magnet":
@@ -448,9 +454,7 @@ def _generate_closing_reply(
     LINE / Coconala を交互に誘導し、どちらの経路のCVが高いか計測する。
     """
     if _is_distressed(nested_comment) or _is_distressed(original_comment):
-        # 販売誘導なしの返信にする（過去のコメントのつらさも引き継ぐ）
-        if _is_crisis(nested_comment) or _is_crisis(original_comment):
-            return _CRISIS_REPLY
+        # 有料誘導なしの返信にする（過去のコメントのつらさも引き継ぐ）
         return _generate_reply(f"{original_comment}\n{nested_comment}", post_text, profile)
 
     comment_type = _classify_nested_comment(nested_comment)
@@ -576,6 +580,8 @@ def run() -> dict:
                         continue
                     if sc_id in replied_ids or not sc_text:
                         continue
+                    if _hold_if_crisis(sc_id, sc_text, sc_user):
+                        continue
                     try:
                         reply_text = _generate_reply(sc_text, sub_post_text, profile, post_pattern_id)
                         reply_id = _post_reply(sc_id, reply_text)
@@ -601,6 +607,9 @@ def run() -> dict:
             # 空コメントはスキップ
             if not comment_text:
                 skipped += 1
+                continue
+
+            if _hold_if_crisis(cid, comment_text, commenter):
                 continue
 
             try:
@@ -650,6 +659,9 @@ def run() -> dict:
             # 空コメントはスキップ
             if not nested_text:
                 skipped += 1
+                continue
+
+            if _hold_if_crisis(nid, nested_text, commenter):
                 continue
 
             try:

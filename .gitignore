@@ -44,3 +44,4 @@ projects/
 
 # 起動設定（ローカル環境依存）
 launch.json
+crisis_flag.txt
