@@ -40,8 +40,8 @@ SIMILARITY_THRESHOLD = 0.72        # 類似度上限（0.85→0.72: 重複投稿
 SIMILARITY_HISTORY_SIZE = 100      # 比較対象の過去投稿数
 
 # Posting schedule
-DAILY_POST_LIMIT = 20
-MIN_POST_INTERVAL_HOURS = 0.5  # 1h→0.5h: 夜帯1時間おきcronでもスキップされないよう緩和
+DAILY_POST_LIMIT = 8  # 1日(JST)の上限。定時6枠＋余裕2
+MIN_POST_INTERVAL_HOURS = 1.5  # 外部起動や遅延実行が重なっても同じ時間帯に2件出ない間隔
 POST_SLOTS = [7, 11, 16, 18, 21, 0]  # 6スロット/日（2026-08-27: 12→18時, 22→00時に変更）
 # 07=14.5 / 11=19.0 / 16=26.3(最高) / 18=23.0(新) / 21=17.5 / 00=17.2(新)（avg_eng実績）
 # 旧12時(UTC03)は11時(UTC02)と1時間差で実投稿が重複していた → 18時(UTC09)に移動

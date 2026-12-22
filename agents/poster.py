@@ -117,11 +117,18 @@ def _select_image(post: dict) -> str | None:
 
 
 def _count_today_posts(history: list) -> int:
-    today = datetime.now(timezone.utc).date().isoformat()
-    return sum(
-        1 for h in history
-        if h.get("posted_at", "").startswith(today)
-    )
+    jst = timezone(timedelta(hours=9))
+    today = datetime.now(jst).date()
+    n = 0
+    for h in history:
+        try:
+            t = datetime.fromisoformat(h["posted_at"])
+        except (KeyError, ValueError):
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        n += t.astimezone(jst).date() == today
+    return n
 
 
 def _get_last_post_time(history: list) -> datetime | None:
@@ -134,6 +141,8 @@ def _get_last_post_time(history: list) -> datetime | None:
 
 def _can_post(history: list) -> tuple[bool, str]:
     """投稿可能かチェック"""
+    if 1 <= datetime.now(timezone(timedelta(hours=9))).hour <= 5:
+        return False, "深夜(JST 1〜5時)は投稿しません"
     today_count = _count_today_posts(history)
     if today_count >= DAILY_POST_LIMIT:
         return False, f"本日の上限({DAILY_POST_LIMIT}件)に達しています"
