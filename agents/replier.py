@@ -325,6 +325,12 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
         else "- 鑑定への直接誘導は不要（自然な会話の中で信頼を積む）"
     )
 
+    # 返信募集のコメントには3〜4回に1回、モニターを一言添える（つらいコメントは除く）
+    if pattern_id == "reply_magnet" and not has_signal and not distressed and random.random() < 0.28:
+        cta_rule = (
+            f"- 返信の最後に1行「もっと詳しく今の吉方位を見たいなら、1,000円のモニターでリーディングしてるよ {coconala_url('threads_reply')}」"
+            "の形で、押しつけず自然に添える"
+        )
     if distressed:
         cta_rule = (
             f"- 相手はつらさを訴えている。最後に「よかったらLINEで話を聞かせてね（相談は無料） {line_url}」のように、やさしくLINEへ案内する\n"
