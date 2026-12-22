@@ -17,6 +17,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from config import (
+    coconala_url, LINE_URL,
     THREADS_ACCESS_TOKEN, THREADS_USER_ID,
     DAILY_POST_LIMIT, MIN_POST_INTERVAL_HOURS,
     MAX_CONSECUTIVE_ERRORS,
@@ -321,17 +322,41 @@ def _post_comment(post_id: str, text: str) -> dict:
     return {"success": True, "comment_id": comment_id}
 
 
-_SELF_REPLY_VARIANTS = [
-    "気になった方へ 🔮\n\nまず話したい → LINE https://lin.ee/TJg5dru\nすぐ試したい → Coconala https://coconala.com/services/4292937?ref=threads",
-    "質問・相談はいつでも 🌿\n気軽にLINEへ → https://lin.ee/TJg5dru",
-    "龍脈命術、気になる方へ ⭐\n▷ まずLINEで話してみて https://lin.ee/TJg5dru",
-    "コメントに質問があれば返信するよ 🔮",
-    "鑑定に興味が出てきた方へ 🐉\n▷ 1,000円モニターで試せます https://coconala.com/services/4292937?ref=threads",
-    "気の流れ、一緒に整えていきましょう 🌿\nコメントで気軽に声をかけてね",
-]
+_ZODIAC_MARKS = {"♈": "牡羊座", "♉": "牡牛座", "♊": "双子座", "♋": "蟹座", "♌": "獅子座", "♍": "乙女座",
+                 "♎": "天秤座", "♏": "蠍座", "♐": "射手座", "♑": "山羊座", "♒": "水瓶座", "♓": "魚座"}
 
 
-def _add_self_reply_cta(post_id: str, category: str) -> bool:
+def _detect_zodiac(text: str) -> str:
+    """投稿の冒頭にある星座名（なければ空文字）"""
+    head = text[:60]
+    for mark, name in _ZODIAC_MARKS.items():
+        if mark in head:
+            return name
+    return ""
+
+
+def _build_self_reply(text: str, pattern_id: str) -> str:
+    """投稿に合わせた告知リプライ。返信募集型はコメントを邪魔しないようリンクなし"""
+    if pattern_id == "reply_magnet":
+        return "コメントに質問があれば返信するよ 🔮"
+    url = coconala_url("threads_cta")
+    sign = _detect_zodiac(text)
+    sign_variant = (
+        f"{sign}さんの今の吉方位と気の流れ、1,000円のモニターで読みます 🔮\n▷ {url}"
+        if sign else
+        f"今の吉方位と気の流れを、1,000円のモニターで読みます 🔮\n▷ {url}"
+    )
+    variants = [
+        (4, sign_variant),
+        (1, f"鑑定に興味が出てきた方へ 🐉\n▷ 1,000円モニターで試せます {url}"),
+        (2, f"気になった方へ 🔮\n\nまず話したい → LINE {LINE_URL}\nすぐ試したい → Coconala {url}"),
+        (1, f"質問・相談はいつでも 🌿\n気軽にLINEへ → {LINE_URL}"),
+        (2, "コメントに質問があれば返信するよ 🔮"),
+    ]
+    return random.choices([v for _, v in variants], weights=[w for w, _ in variants])[0]
+
+
+def _add_self_reply_cta(post_id: str, category: str, text: str = "", pattern_id: str = "") -> bool:
     """
     投稿後の自己リプライを投稿する。
 
@@ -342,7 +367,7 @@ def _add_self_reply_cta(post_id: str, category: str) -> bool:
     if category == "convert":
         return False
 
-    cta = random.choice(_SELF_REPLY_VARIANTS)
+    cta = _build_self_reply(text, pattern_id)
     try:
         result = _post_comment(post_id, cta)
         return result.get("success", False)
@@ -534,7 +559,7 @@ def run() -> dict:
         pat_info = next((p for p in patterns if p.get("id") == post.get("pattern_id")), {})
         category = pat_info.get("category", "reach")
         time.sleep(3)
-        replied = _add_self_reply_cta(post_id, category)
+        replied = _add_self_reply_cta(post_id, category, post.get("text", ""), post.get("pattern_id", ""))
         if replied:
             print(f"  💬 自己リプライCTA送信済み [{category}]")
 

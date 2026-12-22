@@ -111,3 +111,11 @@ CONTENT_SCHEDULE = {
     "Saturday":  ["なぜ龍脈命術を使うのか", "占いへの想い", "時雨が大切にしていること", "動ける占いとは何か", "一言"],
     "Sunday":    ["気の整え方・準備", "運気予報・気の流れ読み", "人生の転機と方位", "メニュー案内", "一言"],
 }
+
+COCONALA_MONITOR_URL = "https://coconala.com/services/4292937"
+LINE_URL = "https://lin.ee/TJg5dru"
+
+
+def coconala_url(ref: str) -> str:
+    """経路別に参照元を分けたモニターURL（threads_cta / threads_reply など）"""
+    return f"{COCONALA_MONITOR_URL}?ref={ref}"
