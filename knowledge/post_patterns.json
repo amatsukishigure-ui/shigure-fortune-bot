@@ -421,7 +421,7 @@
       21,
       22
     ],
-    "status": "active",
+    "status": "hold",
     "combo_boost": [
       {
         "trigger": "hesitation_break",
