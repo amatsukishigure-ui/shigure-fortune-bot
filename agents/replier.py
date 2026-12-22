@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 import anthropic
 from config import (
+    coconala_url,
     ANTHROPIC_API_KEY, MODEL_LIGHT,
     THREADS_ACCESS_TOKEN, THREADS_USER_ID,
     ACCOUNT_PROFILE_FILE,
@@ -438,8 +439,7 @@ def _get_closing_cv_destination(profile: dict) -> tuple[str, str]:
     2往復目以降は Coconala モニターへ固定誘導する。
     Returns: (destination_label, url)
     """
-    coconala_url = profile.get("service_url", "https://coconala.com/services/4292937?ref=threads")
-    return "Coconala", coconala_url
+    return "Coconala", coconala_url("threads_reply")
 
 
 def _generate_closing_reply(
