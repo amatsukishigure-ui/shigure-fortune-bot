@@ -1,86 +1,6 @@
 {
   "topics": [
     {
-      "title": "笹川環境相側 国契約企業から寄付",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "ECB総裁にデコス氏 EU首脳承認へ",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "北朝鮮が露軍事支援停止か ウ発表",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "汚水が混入か 飲食店ビルで食中毒",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "福井の山中に遺体 殺人疑い再逮捕",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "カープ回答 矢野ら自由契約の理由",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "織田に背番号55提示 松井氏の意向",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "中田乃愛さん死去 出演作は公開へ",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "関氏18年食事会で300万円収入計上",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "防衛相ら 献金報道巡り違法性否定",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "露指示とされる破壊工作 欧州激化",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "山中に2遺体 1人は不明の高校生か",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "舞妓を狙う観光客の迷惑行為 拍車",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "米ネトフリ 日本作品への投資拡大",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "Suicaペンギンの銅像 春にも撤去",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "森下暢仁 去就巡り「悩んでいる」",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
       "title": "政治資金パーティーの収入 37%増",
       "description": "",
       "source": "Yahoo Japan ニュース"
@@ -4731,9 +4651,89 @@
       "title": "ラグビーリーグワン フィジー出身選手が死亡 熱中症疑いで搬送",
       "description": "ラグビーリーグワンの2部にあたるディビジョン2の「九州電力キューデンヴォルテクス」は、チームに所属するサイモニ・ヴニランギ選手が熱中症の疑いで病院に搬送され、その後、死亡したと発表しました。",
       "source": "NHK社会"
+    },
+    {
+      "title": "臨時国会 政府提出法案が全て成立",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "JR西 全エリアで運賃を値上げへ",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "名古屋で強盗 1.2億円が奪われる",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "ジープ約2万台リコール 発火恐れ",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "福島廃炉 カギはAIロボットの開発",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "Apple天気予報は無許可か 気象庁",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "KFC 最大1745万人分の情報流出か",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "フィギュア・ザギトワが競技引退",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "お盆休みで下りの混雑ピーク 高速道路や新幹線は",
+      "description": "お盆休みをふるさとや行楽地で過ごす人たちの混雑は、8日がピークです。新幹線の下りでは多くの列車が満席となったほか、高速道路も各地で渋滞が発生しています。",
+      "source": "NHK社会"
+    },
+    {
+      "title": "【プロ野球結果】中日 首位阪神に勝利 今シーズン初の5連勝",
+      "description": "プロ野球は6試合が行われ、セ・リーグの中日が首位・阪神に勝って今シーズン初の5連勝です。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "高校野球 夏の甲子園【大会5日目の見どころ】",
+      "description": "夏の全国高校野球は大会5日目、1回戦4試合が行われます。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "高校野球 英明が関東第一に逆転勝ち 夏の甲子園15年ぶり勝ち星",
+      "description": "夏の全国高校野球、大会4日目の第4試合は、香川の英明高校が東東京の関東第一高校に4対1で逆転勝ちし、夏の甲子園で15年ぶりに勝ち星を挙げました。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "ラグビー日本代表 3点及ばず テストマッチで豪州に競り負ける",
+      "description": "ラグビー日本代表は8日夜、大阪で行われたテストマッチで来年のワールドカップの開催国のオーストラリア代表と対戦し、32対35で競り負けました。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "サッカーJ3 ロアッソ熊本 大地震を乗り越え開幕戦 大きな拍手",
+      "description": "サッカーJ3、ロアッソ熊本が8日夜にアウェーで開幕戦に臨み、熊本地震で大きな被害が出た宇城市出身のディフェンダー、薬師田澪選手をはじめ、選手たちが体を張った守備で苦しい展開を無失点でしのぎ、引き分けとしました。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "サッカーJ1 第1節 ヴィッセル神戸が白星スタート",
+      "description": "7日に開幕したサッカーJ1は8日に第1節の6試合が行われ、特別大会に続いて優勝を目指すヴィッセル神戸がアビスパ福岡に勝って白星スタートを切りました。",
+      "source": "NHKライフスタイル"
+    },
+    {
+      "title": "高校野球 大分商 エース平田が流れ引き寄せ逆転勝ち 2回戦へ",
+      "description": "夏の全国高校野球、大会4日目の第3試合は、大分商業が新潟の日本文理高校に6対4で逆転勝ちして、2回戦に進みました。",
+      "source": "NHKライフスタイル"
     }
   ],
-  "last_updated": "2026-12-23T08:00:51.877000",
+  "last_updated": "2026-12-23T14:42:42.360904",
   "last_rss_count": 31,
   "last_cultural_count": 0
 }
