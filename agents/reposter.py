@@ -13,9 +13,10 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 import anthropic
-from config import ANTHROPIC_API_KEY, MODEL_LIGHT, ACCOUNT_PROFILE_FILE
+from config import ANTHROPIC_API_KEY, MODEL_LIGHT, ACCOUNT_PROFILE_FILE, POST_PATTERNS_FILE
 from core.state import (
     load_history, load_performance, load_json, enqueue_pending,
+    load_queue, load_pending,
 )
 from agents.writer import _get_season_context, JST, WEEKDAY_JP
 
@@ -27,6 +28,8 @@ REPOST_MIN_LIKES = 3          # いいね 3 以上
 REPOST_MIN_VIEWS = 100        # views 100 以上
 REPOST_MAX_PER_RUN = 2        # 1回の実行で最大 2 件追加
 REPOST_COOLDOWN_DAYS = 14     # 同じ元投稿は 14 日に 1 回まで（スパム防止）
+# 使いすぎた書き出し。これを含む過去投稿は作り直さない
+BANNED_PHRASE = "知らないままにしない方がいい"
 # リポストしないパターン（時事性が高すぎるもの）
 # 時事性高・CTA系・儀式系はリポスト不可（日付・時限表現が意味を失う）
 SKIP_PATTERNS = {
@@ -91,6 +94,14 @@ def _find_repost_candidates() -> list:
         if h.get("is_repost") and h.get("posted_at", "") >= cooldown_cutoff
     }
 
+    # キュー・承認待ちにある型と元投稿は足さない（同じ投稿が積み上がるのを防ぐ）
+    waiting = load_queue() + load_pending()
+    waiting_ids = {w.get("original_post_id") for w in waiting}
+    waiting_patterns = {w.get("pattern_id") for w in waiting}
+
+    active = {p["id"] for p in load_json(POST_PATTERNS_FILE, default=[])
+              if p.get("status", "active") == "active"}
+
     candidates = []
     for h in history:
         tid = h.get("threads_post_id")
@@ -99,10 +110,14 @@ def _find_repost_candidates() -> list:
 
         if not tid or not posted_at:
             continue
-        if pattern_id in SKIP_PATTERNS:
+        if pattern_id in SKIP_PATTERNS or pattern_id not in active:
             continue
         if h.get("is_repost"):
             continue  # リポスト済みは除外
+        if tid in waiting_ids or pattern_id in waiting_patterns:
+            continue
+        if BANNED_PHRASE in h.get("text", ""):
+            continue
         if tid in recently_reposted_ids:
             continue  # 同じ元投稿を14日以内に再リポストしない
         # 投稿日が対象範囲内か
@@ -144,8 +159,13 @@ def run() -> dict:
     print(f"  ♻️  リポスト候補: {len(candidates)}件 → 上位{REPOST_MAX_PER_RUN}件を再生成")
 
     reposted = 0
-    for cand in candidates[:REPOST_MAX_PER_RUN]:
+    used_patterns: set = set()
+    for cand in candidates:
+        if reposted >= REPOST_MAX_PER_RUN:
+            break
         h = cand["history"]
+        if h.get("pattern_id") in used_patterns:
+            continue
         original_text = h.get("text", "")
         if not original_text:
             continue
@@ -171,6 +191,7 @@ def run() -> dict:
                 post_obj["thread_count"] = len(updated_threads)
                 post_obj["text"] = updated_threads[0]
             enqueue_pending(post_obj)
+            used_patterns.add(h.get("pattern_id"))
             reposted += 1
             print(f"  ♻️  リポスト追加: [{h.get('pattern_id')}] {updated_text[:40]}...")
         except Exception as e:
