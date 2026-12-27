@@ -7,7 +7,7 @@
     "quality_score": 7.8,
     "attempts": 1,
     "x_eligible": false,
-    "expires_on": "2027-01-11",
+    "expires_on": "2026-12-31",
     "persona_id": "p009",
     "pending_at": "2026-12-27T15:58:41.841688",
     "queued_at": "2026-12-27T15:59:10.344512"
@@ -51,7 +51,7 @@
     "quality_score": 8.3,
     "attempts": 1,
     "x_eligible": false,
-    "expires_on": "2027-01-09",
+    "expires_on": "2026-12-31",
     "persona_id": "p004",
     "pending_at": "2026-12-26T07:59:53.932848",
     "queued_at": "2026-12-26T08:00:05.801478"
