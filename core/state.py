@@ -61,7 +61,7 @@ def enqueue_post(post: dict) -> None:
 def clean_expired_queue() -> int:
     """expires_on を過ぎたキューアイテムを除去し、削除件数を返す"""
     queue = load_queue()
-    today = datetime.now().date().isoformat()
+    today = _today_jst()
     fresh = [p for p in queue if p.get("expires_on", "9999-99-99") >= today]
     removed = len(queue) - len(fresh)
     if removed:
@@ -94,7 +94,7 @@ def dequeue_post() -> dict | None:
     queue = load_queue()
     if not queue:
         return None
-    today = datetime.now().date().isoformat()
+    today = _today_jst()
     capped = _capped_patterns()
     # 期限切れと本日上限に達したパターンを飛ばして最初の投稿を取り出す
     idx = next(
@@ -115,7 +115,7 @@ def dequeue_by_pattern(pattern_id: str) -> dict | None:
     if pattern_id in _capped_patterns():
         return None
     queue = load_queue()
-    today = datetime.now().date().isoformat()
+    today = _today_jst()
     idx = next(
         (i for i, p in enumerate(queue)
          if p.get("pattern_id") == pattern_id
@@ -139,10 +139,26 @@ def save_pending(posts: list) -> None:
     save_json(PENDING_POSTS_FILE, posts)
 
 
+_YEAR_END_WORDS = ("年末", "年の瀬", "今年", "冬至")
+
+
+def _expire_at_year_end(post: dict) -> None:
+    """12月に作った年末向けの投稿は、年明けに出ないよう12/31で期限切れにする"""
+    today = _today_jst()
+    text = "".join([post.get("text", ""), *post.get("thread_posts", [])])
+    if today[5:7] == "12" and any(w in text for w in _YEAR_END_WORDS):
+        post["expires_on"] = min(post.get("expires_on") or "9999-99-99", f"{today[:4]}-12-31")
+
+
+def _today_jst() -> str:
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+
+
 def enqueue_pending(post: dict) -> None:
     """生成した投稿を承認待ちリストに追加する"""
     pending = load_pending()
     post["pending_at"] = datetime.now().isoformat()
+    _expire_at_year_end(post)
     pending.append(post)
     save_pending(pending)
 

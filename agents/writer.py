@@ -2902,22 +2902,22 @@ def run(batch_size: int = 5) -> dict:
     # バッチ内で既に使った星座（同バッチ内での重複を防ぐ）
     batch_used_zodiacs: list = []
 
-    # zodiac_ranking アンカー: キューにまだなければバッチ先頭で強制生成
-    _ANCHOR_PID = "zodiac_ranking"
-    _anchor_in_queue = any(item.get("pattern_id") == _ANCHOR_PID for item in current_queue)
-    _anchor_pat = next(
-        (p for p in knowledge["patterns"] if p.get("id") == _ANCHOR_PID and p.get("status", "active") == "active"),
-        None
-    )
-    _force_anchor_first = (not _anchor_in_queue) and (_anchor_pat is not None)
+    # 毎日出すアンカー型（ランキング・返信募集）
+    # キューにないアンカー型はバッチ先頭で強制生成
+    _queued_pids = {item.get("pattern_id") for item in current_queue}
+    _anchors = [
+        p for _aid in ("zodiac_ranking", "reply_magnet")
+        for p in knowledge["patterns"]
+        if p.get("id") == _aid and p.get("status", "active") == "active" and _aid not in _queued_pids
+    ]
 
     for i in range(batch_size):
         # スケジュールヒントを使ってテーマ選択（曜日固定コンテンツ）
         schedule_hint = todays_schedule[i % len(todays_schedule)]
         theme = _select_theme(knowledge["theme_tree"], recent_themes, schedule_hint)
-        # i=0 で zodiac_ranking がキューにない場合は強制選択
-        if i == 0 and _force_anchor_first:
-            pattern = _anchor_pat
+        # 先頭はキューにないアンカー型を順に選ぶ
+        if i < len(_anchors):
+            pattern = _anchors[i]
         else:
             pattern = _select_pattern(
                 knowledge["patterns"], recent_patterns,

@@ -423,6 +423,12 @@ def run() -> dict:
             if post:
                 print(f"📌 アンカー投稿: {_ANCHOR_PID} を21時枠で優先デキュー")
 
+    # 返信募集型は1日1本: 11時以降の最初の枠で優先（daily_limitで2本目は出ない）
+    if post is None and _jst_hour >= 11:
+        post = dequeue_by_pattern("reply_magnet")
+        if post:
+            print("📌 返信募集枠: reply_magnet を優先デキュー")
+
     # 16:00 JST プレミアム枠: caligula > zodiac_deep を優先選択（avg_eng=43.8/29.7 高パフォーマー）
     if post is None and _jst_hour == 16:
         for _pref_pid in ["caligula", "zodiac_deep"]:
