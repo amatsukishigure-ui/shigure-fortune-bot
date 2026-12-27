@@ -116,6 +116,11 @@ COCONALA_MONITOR_URL = "https://coconala.com/services/4292937"
 LINE_URL = "https://lin.ee/TJg5dru"
 
 
+def new_year_campaign(day) -> int | None:
+    """年明け企画の期間(1/1〜2/4)ならその年を返す"""
+    return day.year if day.month == 1 or (day.month == 2 and day.day <= 4) else None
+
+
 def coconala_url(ref: str) -> str:
     """経路別に参照元を分けたモニターURL（threads_cta / threads_reply など）"""
     return f"{COCONALA_MONITOR_URL}?ref={ref}"

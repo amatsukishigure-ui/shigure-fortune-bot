@@ -13,6 +13,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from config import (
+    new_year_campaign,
     ANTHROPIC_API_KEY, MODEL_HEAVY,
     MAX_QUALITY_RETRIES, MAX_SAME_PATTERN_CONSECUTIVE, MAX_SAME_THEME_CONSECUTIVE,
     ACCOUNT_PROFILE_FILE, POST_PATTERNS_FILE, THEME_TREE_FILE, HOOK_EXAMPLES_FILE,
@@ -680,6 +681,23 @@ def _build_prompt(
         f"   キューに溜まると実際の投稿日と必ずズレるため、日付の数字は絶対禁止。\n"
     )
     # ─────────────────────────────────────────────────────────────
+
+    # 年明け企画: 同じ話題が続かないよう約4割の投稿だけに入れる
+    import random as _rnd_ny
+    _ny_year = new_year_campaign(est_dt or datetime.now(JST))
+    if _ny_year and _rnd_ny.random() < 0.4:
+        _ny_theme = _rnd_ny.choice([
+            f"{_ny_year}年の吉方位を先に知っておく",
+            "年の初めに整えておきたい向きと習慣",
+            "立春を境に気の流れが切り替わる",
+            f"{_ny_year}年に動き出すための最初の一歩",
+        ])
+        post_time_block += (
+            f"\n## 年明け企画（今回の投稿に組み込む）\n"
+            f"テーマ: 「{_ny_theme}」\n"
+            f"上のパターンの型と文字数は守り、題材としてこのテーマを使う。書き出しは毎回変える。\n"
+            f"「必ず」「絶対」などの断定はしない。\n"
+        )
 
     rewrite_block = ""
     if feedback_for_rewrite:

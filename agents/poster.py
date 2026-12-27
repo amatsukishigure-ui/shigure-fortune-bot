@@ -17,7 +17,7 @@ import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from config import (
-    coconala_url, LINE_URL,
+    coconala_url, LINE_URL, new_year_campaign,
     THREADS_ACCESS_TOKEN, THREADS_USER_ID,
     DAILY_POST_LIMIT, MIN_POST_INTERVAL_HOURS,
     MAX_CONSECUTIVE_ERRORS,
@@ -350,10 +350,12 @@ def _build_self_reply(text: str, pattern_id: str) -> str:
         return "コメントに質問があれば返信するよ 🔮"
     url = coconala_url("threads_cta")
     sign = _detect_zodiac(text)
+    year = new_year_campaign(datetime.now(timezone(timedelta(hours=9))))
+    topic = f"{year}年の流れと吉方位" if year else "今の吉方位と気の流れ"
     sign_variant = (
-        f"{sign}さんの今の吉方位と気の流れ、1,000円のモニターで読みます 🔮\n▷ {url}"
+        f"{sign}さんの{topic}、1,000円のモニターで読みます 🔮\n▷ {url}"
         if sign else
-        f"今の吉方位と気の流れを、1,000円のモニターで読みます 🔮\n▷ {url}"
+        f"{topic}を、1,000円のモニターで読みます 🔮\n▷ {url}"
     )
     variants = [
         (4, sign_variant),

@@ -143,11 +143,14 @@ _YEAR_END_WORDS = ("年末", "年の瀬", "今年", "冬至")
 
 
 def _expire_at_year_end(post: dict) -> None:
-    """12月に作った年末向けの投稿は、年明けに出ないよう12/31で期限切れにする"""
+    """年末向けは12/31、年明け企画は2/4で期限切れにする"""
     today = _today_jst()
     text = "".join([post.get("text", ""), *post.get("thread_posts", [])])
     if today[5:7] == "12" and any(w in text for w in _YEAR_END_WORDS):
         post["expires_on"] = min(post.get("expires_on") or "9999-99-99", f"{today[:4]}-12-31")
+    new_year = today[5:7] == "01" or "02-01" <= today[5:] <= "02-04"
+    if new_year and any(w in text for w in ("年明け", "立春", "新年", "年の初め")):
+        post["expires_on"] = min(post.get("expires_on") or "9999-99-99", f"{today[:4]}-02-04")
 
 
 def _today_jst() -> str:
