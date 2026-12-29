@@ -1,23 +1,5 @@
 [
   {
-    "text": "「この日に動けばいい」ってわかってても、動けない人の話。\n\n今夜、7月27日は一粒万倍日。\n種が万倍になる吉日とされてるけど、知っても「でも…」って止まる人がいる。\n\n吉方位は南〜南西。\n今夜、その方向にあるカフェや本屋にふらっと入るだけでいい。\n\n龍脈命術では「停滞」は流れが止まったんじゃなく、次の波を溜めている状態。\nでも溜めすぎると、流れは別の人のところへ行く。\n\n次の一粒万倍日まで数日ある。\n今夜の夜間、一歩でいい。\n\n心当たりある？\n\n#占い #龍脈命術",
-    "theme": "龍脈命術の世界観/龍脈命術で見る「停滞」の意味",
-    "pattern_id": "kaiun_day",
-    "quality_score": 8.0,
-    "attempts": 1,
-    "x_eligible": true,
-    "is_repost": true,
-    "original_post_id": "18094674950462754",
-    "pending_at": "2026-07-27T14:19:47.215962",
-    "queued_at": "2026-07-27T14:21:16.571510",
-    "threads_post_id": "18082909406265072",
-    "posted_at": "2026-07-30T09:01:05.505381+00:00",
-    "is_mock": false,
-    "has_image": false,
-    "recorded_at": "2026-07-30T09:01:05.512893",
-    "hourly_stats_recorded": true
-  },
-  {
     "text": "気が乱れるとき、人は焦って動きたくなる。でも、それが一番危ない。\n\n#占い #引越し #風水",
     "thread_posts": [
       "気が乱れるとき、人は焦って動きたくなる。でも、それが一番危ない。\n\n#占い #引越し #風水",
@@ -22565,7 +22547,8 @@
     "is_mock": false,
     "has_image": true,
     "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/aries.jpg",
-    "recorded_at": "2026-12-28T09:03:53.572562"
+    "recorded_at": "2026-12-28T09:03:53.572562",
+    "hourly_stats_recorded": true
   },
   {
     "text": "♐射手座で、「やる気はあるのに、体だけがついてこない」という感覚が最近強くなっている人以外は、読まなくていい。\n\n#占い #龍脈命術",
@@ -22650,5 +22633,34 @@
     "has_image": true,
     "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/general/ichi_gon.jpg",
     "recorded_at": "2026-12-29T08:59:13.771733"
+  },
+  {
+    "text": "♉牡牛座で、「頑張っているのに3年間、何も変わっていない」という感覚がある人以外は、読まなくていい。\n\n#占い #開運 #運気アップ",
+    "thread_posts": [
+      "♉牡牛座で、「頑張っているのに3年間、何も変わっていない」という感覚がある人以外は、読まなくていい。\n\n#占い #開運 #運気アップ",
+      "慢性的なだるさで、全部が億劫になっている。\nそれ、意志の問題じゃない。向きの問題だ。\n\n龍脈命術で見ると、今の牡牛座は気の流れが北東から南西に向かう時期。この流れに逆らう方向に動き続けていると、努力が空気を切るだけになる。\n\n大地に「割れ残り」があるように、あなたの運気にもまだ動いていない層がある。\n\n2027年の吉方位を今から知っておくと、同じ行動の向きが変わる。\n\n今の自分、どっちに近い？「体が重くて動けない」→ 🔮 「向きを変えたい」→ ✨ コメントで。\n\n#占い #龍脈命術 #方位",
+      "「龍脈命術」という名前、実は由来があります。\n\n風水でいう龍脈＝気が流れる道。土地に流れがあるように、人にも生まれ持った〝流れ〟がある。その流れを読み解いて、今どこへ向かえば気が味方するかを示す占いです。\n\n自己紹介と一緒に、無料noteにまとめました🔮\nhttps://note.com/shigure_fortune/n/nab07df599219\n\nこれから龍脈命術の話をもっと発信していく予定なので、noteのフォローで応援していただけると励みになります✨\n\n#占い #開運 #運気アップ"
+    ],
+    "theme": "転機のサイン/停滞が続く人の共通点",
+    "pattern_id": "caligula",
+    "quality_score": 0.0,
+    "attempts": 1,
+    "is_thread": true,
+    "thread_count": 3,
+    "zodiac_boost": "♉牡牛座",
+    "expires_on": "2027-01-13",
+    "pending_at": "2026-12-29T15:42:48.863250",
+    "queued_at": "2026-12-29T15:42:59.505493",
+    "threads_post_id": "17968183986079777",
+    "posted_at": "2026-12-29T15:43:38.818018+00:00",
+    "is_mock": false,
+    "has_image": true,
+    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/zodiac/taurus.jpg",
+    "thread_post_ids": [
+      "17968183986079777",
+      "17975081334226951",
+      "17959862994083386"
+    ],
+    "recorded_at": "2026-12-29T15:43:38.825786"
   }
 ]
