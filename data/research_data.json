@@ -1,46 +1,6 @@
 {
   "topics": [
     {
-      "title": "ミルク作り20秒 ベビーテック進化",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "SB 広島からFAの森下暢仁を獲得",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "シュワちゃん来日 サンタ姿で登場",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "富山交番襲撃差し戻し審 死刑判決",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "物価高倒産 初の年間1000件突破",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "パルクローゼット 約960万件流出",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "京都市バス二重価格へ 条例可決",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
-      "title": "最新宇宙望遠鏡の画像 NASA公開",
-      "description": "",
-      "source": "Yahoo Japan ニュース"
-    },
-    {
       "title": "竹俣紅アナ 来年2月の退社を報告",
       "description": "",
       "source": "Yahoo Japan ニュース"
@@ -4902,9 +4862,49 @@
       "source": "news_rss",
       "cultural_angle": "夏の甲子園文化／日本の「流れ」への感受性",
       "season_note": "8月＝甲子園シーズン。若者の全力と転機が交差する、読者の感情が動きやすい時期"
+    },
+    {
+      "title": "能登地震でビル倒壊 望む原因究明",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "路面凍結 帰省ラッシュに影響大",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "逮捕の陸自OB「手加減していた」",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "刃物持った男を警官制圧 男は死亡",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "米当局 ドア巡りテスラ車調査拡大",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "ダラダラ飲み注意 歯溶かす酸蝕症",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "慶大のアナリスト 楽天に入団へ",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
+    },
+    {
+      "title": "レコ大生放送 ハロプロ2名が欠席",
+      "description": "",
+      "source": "Yahoo Japan ニュース"
     }
   ],
-  "last_updated": "2026-12-29T22:01:17.336558",
+  "last_updated": "2026-12-30T00:19:55.201778",
   "last_rss_count": 31,
   "last_cultural_count": 0
 }
