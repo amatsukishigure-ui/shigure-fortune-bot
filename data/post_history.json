@@ -1,24 +1,5 @@
 [
   {
-    "text": "吉方位は、努力の「効き方」を変える。\n\n同じ行動でも、向きが合えば気が通る。\n向きがズレていれば、どれだけ動いても気は滞る。\n\n「心当たりある」か「初耳だった」か、コメントで教えて。\n\n#占い #金運 #開運",
-    "x_text": "吉方位は、努力の「効き方」を変える。\n\n同じ行動でも、向きが合えば気が通る。\n向きがズレていれば、どれだけ動いても気は滞る。\n\n「心当たりある」か「初耳だった」か、コメントで教えて。\n\n#占い #時雨 #吉方位 #風水",
-    "theme": "吉方位・風水/金運アップの吉方位",
-    "pattern_id": "ichi_gon",
-    "quality_score": 7.6,
-    "attempts": 1,
-    "x_eligible": true,
-    "expires_on": "2026-08-14",
-    "pending_at": "2026-07-31T03:04:34.350470",
-    "queued_at": "2026-07-31T03:04:34.501604",
-    "threads_post_id": "17974158359914171",
-    "posted_at": "2026-07-31T06:01:06.805270+00:00",
-    "is_mock": false,
-    "has_image": true,
-    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/general/ichi_gon.jpg",
-    "recorded_at": "2026-07-31T06:01:06.812060",
-    "hourly_stats_recorded": true
-  },
-  {
     "text": "♑山羊座で、「お金の流れが変わらない」と感じながらも、今どこに向かえばいいか決められずにいる人以外は、読まなくていい。\n\n#占い #金運 #開運",
     "thread_posts": [
       "♑山羊座で、「お金の流れが変わらない」と感じながらも、今どこに向かえばいいか決められずにいる人以外は、読まなくていい。\n\n#占い #金運 #開運",
@@ -22641,5 +22622,24 @@
     "is_mock": false,
     "has_image": false,
     "recorded_at": "2026-12-31T00:29:14.136895"
+  },
+  {
+    "text": "♌獅子座さん、年末のこの時期お金のこと、ちょっと頭にある？\n\n財布の置き場所、使ったあとどこに戻してるか、気になってきたら書いてみて。\n\n龍脈命術の視点から、金運と気の流れについて返信するよ。仕事・転職・将来のことが絡んでいても全然OK。1行でも絵文字だけでも大丈夫。\n\nできる限り全員に返信する。気軽に書いてみて 🔮\n\n#占い #転職 #仕事運",
+    "theme": "暮らしの吉方位と気の整え方/財布・金運の定位置",
+    "pattern_id": "reply_magnet",
+    "quality_score": 7.2,
+    "attempts": 1,
+    "x_eligible": false,
+    "is_repost": true,
+    "original_post_id": "18101633099397814",
+    "pending_at": "2026-12-30T08:50:28.266826",
+    "expires_on": "2026-12-31",
+    "queued_at": "2026-12-30T08:50:46.647103",
+    "threads_post_id": "17962516458303284",
+    "posted_at": "2026-12-31T02:33:19.838908+00:00",
+    "is_mock": false,
+    "has_image": true,
+    "image_url": "https://raw.githubusercontent.com/amatsukishigure-ui/shigure-images/master/brand/ryumyaku_oracle.jpg",
+    "recorded_at": "2026-12-31T02:33:19.854746"
   }
 ]
