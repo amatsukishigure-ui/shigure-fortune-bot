@@ -431,12 +431,19 @@ def run() -> dict:
         if post:
             print("📌 返信募集枠: reply_magnet を優先デキュー")
 
-    # 16:00 JST プレミアム枠: caligula > zodiac_deep を優先選択（avg_eng=43.8/29.7 高パフォーマー）
-    if post is None and _jst_hour == 16:
-        for _pref_pid in ["caligula", "zodiac_deep"]:
+    # 16時以降: 表示の多い zodiac_deep / caligula で今日まだ出ていない型を優先
+    # （実行が遅れるので「16時ちょうど」では判定しない）
+    if post is None and _jst_hour >= 16:
+        _today_pids = {
+            h.get("pattern_id") for h in history
+            if h.get("posted_at") and datetime.fromisoformat(h["posted_at"]).astimezone(_jst_now.tzinfo).date() == _jst_now.date()
+        }
+        for _pref_pid in ["zodiac_deep", "caligula"]:
+            if _pref_pid in _today_pids:
+                continue
             post = dequeue_by_pattern(_pref_pid)
             if post:
-                print(f"📌 16時プレミアム枠: {_pref_pid} を優先デキュー")
+                print(f"📌 夕方の優先枠: {_pref_pid} を優先デキュー")
                 break
 
     # 月曜日プレミアム枠: zodiac_deep > caligula > zodiac_ranking を優先選択（月曜 avg_eng=28.2 最高）

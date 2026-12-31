@@ -72,6 +72,19 @@ def _hold_if_crisis(comment_id: str, text: str, username: str) -> bool:
     return True
 
 
+_DIRECTIONS = ("北", "北東", "東", "南東", "南", "南西", "西", "北西")
+_SIGN_KEYS = ("牡羊", "牡牛", "双子", "蟹", "獅子", "乙女", "天秤", "蠍", "射手", "山羊", "水瓶", "魚")
+
+
+def _pick_direction(comment_text: str, post_text: str) -> str:
+    """同じ月の同じ星座には同じ方位を返す。星座が分からなければコメント内容で決める"""
+    for source in (comment_text, post_text):
+        for i, sign in enumerate(_SIGN_KEYS):
+            if f"{sign}座" in source:
+                return _DIRECTIONS[(i + datetime.now().month) % len(_DIRECTIONS)]
+    return _DIRECTIONS[sum(map(ord, comment_text)) % len(_DIRECTIONS)]
+
+
 def _has_consult_signal(text: str) -> bool:
     return any(kw in text for kw in _CONSULT_KEYWORDS)
 
@@ -148,12 +161,17 @@ def _post_reply(comment_id: str, text: str) -> str | None:
         container_id = resp.json().get("id")
 
         publish_url = f"{THREADS_API_BASE}/{THREADS_USER_ID}/threads_publish"
-        resp = requests.post(publish_url, data={
-            "creation_id": container_id,
-            "access_token": THREADS_ACCESS_TOKEN,
-        }, timeout=10)
-        resp.raise_for_status()
-        return resp.json().get("id")
+        # 作成直後は公開に失敗しやすいので、待ってから最大3回試す
+        for attempt in range(3):
+            time.sleep(5)
+            resp = requests.post(publish_url, data={
+                "creation_id": container_id,
+                "access_token": THREADS_ACCESS_TOKEN,
+            }, timeout=10)
+            if resp.ok:
+                return resp.json().get("id")
+            print(f"  公開失敗({attempt + 1}/3) HTTP{resp.status_code}: {resp.text[:150]}")
+        return None
     except Exception as e:
         print(f"  リプライ投稿エラー: {e}")
         return None
@@ -223,7 +241,7 @@ def _generate_card_pick_reply(choice_key: str, comment_text: str, profile: dict)
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text.strip()
+    return resp.content[0].text.strip().replace("**", "")
 
 
 _HESITATION_CONTEXT = {
@@ -290,7 +308,7 @@ def _generate_hesitation_reply(choice_key: str, profile: dict) -> str:
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text.strip()
+    return resp.content[0].text.strip().replace("**", "")
 
 
 def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id: str = "") -> str:
@@ -338,6 +356,14 @@ def _generate_reply(comment_text: str, post_text: str, profile: dict, pattern_id
             "- 運気や方位の話で原因を決めつけず、まず気持ちを受け止める。不安をあおらない"
         )
     if pattern_id == "reply_magnet":
+        if not distressed:
+            # 返信募集は全員にリンクを付けず、4回に1回だけモニターを添える
+            cta_rule = (
+                f"- 返信の最後に1行「もっと詳しく見たいなら、1,000円のモニターでリーディングしてるよ {coconala_url('threads_reply')}」の形で自然に添える"
+                if random.random() < 0.25
+                else "- URL・LINE・鑑定サービスの案内は一切入れない"
+            )
+        cta_rule += f"\n- 投稿で約束した内容に答える。吉方位は「{_pick_direction(comment_text, post_text)}」と具体的に伝え（他の方角は出さない）、今日できる行動を1つ添える"
         cta_rule += "\n- コメントが番号だけなら、元の投稿のその番号の選択肢を選んだものとして返す"
 
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
@@ -415,7 +441,7 @@ Threadsへの投稿にコメントが届きました。時雨として返信し�
         max_tokens=300,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text.strip()
+    return resp.content[0].text.strip().replace("**", "")
 
 
 def _classify_nested_comment(text: str) -> str:
@@ -468,9 +494,10 @@ def _generate_closing_reply(
 
     if comment_type == "casual":
         length_rule = "- 40〜80字で完結させる"
+        # お礼や短い一言にはリンクを付けない
         cta_instruction = (
-            f"- 会話を温かく受け止めたあと、「気になったら1,000円のモニターから試してみてね」と自然に1行添える\n"
-            f"- URL: {dest_url}（文末に自然に置く）"
+            "- 会話を温かく受け止める。URLや鑑定の案内は入れない\n"
+            "- 相手が星座や生年月日を伝えてきた場合は、吉方位を1つ具体的に答える"
         )
     elif comment_type == "question":
         length_rule = "- 60〜100字で完結させる"
@@ -488,7 +515,7 @@ def _generate_closing_reply(
     client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
     prompt = f"""あなたは占術家「時雨（しぐれ）」です。
 Threadsでの会話が2往復続いています。相手がまた返信してくれました。
-ここで{dest_label}への自然な誘導を含めた返信を書いてください。
+下のルールに従って返信を書いてください。
 
 【元の投稿】
 {post_text[:150]}
@@ -514,7 +541,7 @@ Threadsでの会話が2往復続いています。相手がまた返信してく
         max_tokens=200,
         messages=[{"role": "user", "content": prompt}],
     )
-    return resp.content[0].text.strip()
+    return resp.content[0].text.strip().replace("**", "")
 
 
 def run() -> dict:
@@ -542,13 +569,13 @@ def run() -> dict:
     skipped = 0
     errors = 0
 
-    # reply_magnet 投稿が今日のターゲットに含まれる場合は上限を拡大する
-    today_str = datetime.now().strftime("%Y-%m-%d")
-    has_reply_magnet_today = any(
-        p.get("pattern_id") == "reply_magnet" and p.get("posted_at", "").startswith(today_str)
+    # 直近3日に reply_magnet があれば上限を拡大する（コメントが翌日以降も届くため）
+    recent_cutoff = (datetime.now() - timedelta(days=3)).isoformat()
+    has_recent_reply_magnet = any(
+        p.get("pattern_id") == "reply_magnet" and p.get("posted_at", "") >= recent_cutoff
         for p in target_posts
     )
-    effective_max = 30 if has_reply_magnet_today else MAX_REPLIES_PER_RUN
+    effective_max = 30 if has_recent_reply_magnet else MAX_REPLIES_PER_RUN
 
     own_username = profile.get("accounts", {}).get("threads", "").lstrip("@").lower()
 
