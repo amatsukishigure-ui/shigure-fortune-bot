@@ -348,23 +348,18 @@ def _build_self_reply(text: str, pattern_id: str) -> str:
     """投稿に合わせた告知リプライ。返信募集型はコメントを邪魔しないようリンクなし"""
     if pattern_id == "reply_magnet":
         return "コメントに質問があれば返信するよ 🔮"
-    url = coconala_url("threads_cta")
+    # 型ごとのクリック数を測れるように参照元を分ける
+    url = coconala_url(f"cta_{pattern_id or 'other'}")
     sign = _detect_zodiac(text)
     year = new_year_campaign(datetime.now(timezone(timedelta(hours=9))))
-    topic = f"{year}年の流れと吉方位" if year else "今の吉方位と気の流れ"
-    sign_variant = (
-        f"{sign}さんの{topic}、1,000円のモニターで読みます 🔮\n▷ {url}"
-        if sign else
-        f"{topic}を、1,000円のモニターで読みます 🔮\n▷ {url}"
-    )
+    topic = f"{year}年の吉方位と凶方位" if year else "年間の吉方位と凶方位"
+    who = f"{sign}さんも、" if sign else ""
     variants = [
-        (4, sign_variant),
-        (1, f"鑑定に興味が出てきた方へ 🐉\n▷ 1,000円モニターで試せます {url}"),
-        (2, f"気になった方へ 🔮\n\nまず話したい → LINE {LINE_URL}\nすぐ試したい → Coconala {url}"),
-        (1, f"質問・相談はいつでも 🌿\n気軽にLINEへ → {LINE_URL}"),
-        (2, "コメントに質問があれば返信するよ 🔮"),
+        f"{who}自分の場合はどうなのか知りたい方へ 🔮\n生年月日から{topic}、今動くべきかを鑑定書でお届けします。モニター価格1,000円\n▷ {url}",
+        f"星座だけでは分からない部分は、生年月日から読みます 🐉\n{topic}と、今日からできる行動を2,000字以上で。モニター1,000円\n▷ {url}",
+        f"{who}「結局どうすればいい？」まで知りたい方へ 🌿\n{topic}・動く時期・具体的な行動をまとめた鑑定書、モニター1,000円\n▷ {url}",
     ]
-    return random.choices([v for _, v in variants], weights=[w for w, _ in variants])[0]
+    return random.choice(variants)
 
 
 def _add_self_reply_cta(post_id: str, category: str, text: str = "", pattern_id: str = "") -> bool:

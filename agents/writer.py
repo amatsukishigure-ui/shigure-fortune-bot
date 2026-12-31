@@ -2925,7 +2925,7 @@ def run(batch_size: int = 5) -> dict:
     # キューにないアンカー型はバッチ先頭で強制生成
     _queued_pids = {item.get("pattern_id") for item in current_queue}
     _anchors = [
-        p for _aid in ("zodiac_ranking", "reply_magnet")
+        p for _aid in ("zodiac_ranking", "reply_magnet", "zodiac_deep", "caligula")
         for p in knowledge["patterns"]
         if p.get("id") == _aid and p.get("status", "active") == "active" and _aid not in _queued_pids
     ]
