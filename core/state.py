@@ -12,6 +12,7 @@ from typing import Any
 import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+from core.claims import has_experience_claim
 from config import (
     POST_QUEUE_FILE, PENDING_POSTS_FILE,
     POST_HISTORY_FILE, PERFORMANCE_FILE,
@@ -159,6 +160,9 @@ def _today_jst() -> str:
 
 def enqueue_pending(post: dict) -> None:
     """生成した投稿を承認待ちリストに追加する"""
+    if has_experience_claim(post.get("text", ""), *post.get("thread_posts", [])):
+        print(f"🚫 実績・体験談を含むため破棄: [{post.get('pattern_id')}] {post.get('text', '')[:40]}")
+        return
     pending = load_pending()
     post["pending_at"] = datetime.now().isoformat()
     _expire_at_year_end(post)

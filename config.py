@@ -116,6 +116,15 @@ COCONALA_MONITOR_URL = "https://coconala.com/services/4292937"
 LINE_URL = "https://lin.ee/TJg5dru"
 
 
+ZODIAC_NAMES = ("牡羊", "牡牛", "双子", "蟹", "獅子", "乙女", "天秤", "蠍", "射手", "山羊", "水瓶", "魚")
+DIRECTIONS = ("北", "北東", "東", "南東", "南", "南西", "西", "北西")
+
+
+def sign_direction(sign_index: int, month: int) -> str:
+    """月×星座の吉方位（仮の対応表。龍脈命術の正式な表ができたらここを差し替える）"""
+    return DIRECTIONS[(sign_index + month) % len(DIRECTIONS)]
+
+
 def new_year_campaign(day) -> int | None:
     """年明け企画の期間(1/1〜2/4)ならその年を返す"""
     return day.year if day.month == 1 or (day.month == 2 and day.day <= 4) else None

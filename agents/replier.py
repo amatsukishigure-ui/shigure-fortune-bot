@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 import anthropic
 from config import (
-    coconala_url,
+    coconala_url, sign_direction, ZODIAC_NAMES, DIRECTIONS,
     ANTHROPIC_API_KEY, MODEL_LIGHT,
     THREADS_ACCESS_TOKEN, THREADS_USER_ID,
     ACCOUNT_PROFILE_FILE,
@@ -72,17 +72,13 @@ def _hold_if_crisis(comment_id: str, text: str, username: str) -> bool:
     return True
 
 
-_DIRECTIONS = ("北", "北東", "東", "南東", "南", "南西", "西", "北西")
-_SIGN_KEYS = ("牡羊", "牡牛", "双子", "蟹", "獅子", "乙女", "天秤", "蠍", "射手", "山羊", "水瓶", "魚")
-
-
 def _pick_direction(comment_text: str, post_text: str) -> str:
     """同じ月の同じ星座には同じ方位を返す。星座が分からなければコメント内容で決める"""
     for source in (comment_text, post_text):
-        for i, sign in enumerate(_SIGN_KEYS):
+        for i, sign in enumerate(ZODIAC_NAMES):
             if f"{sign}座" in source:
-                return _DIRECTIONS[(i + datetime.now().month) % len(_DIRECTIONS)]
-    return _DIRECTIONS[sum(map(ord, comment_text)) % len(_DIRECTIONS)]
+                return sign_direction(i, datetime.now().month)
+    return DIRECTIONS[sum(map(ord, comment_text)) % len(DIRECTIONS)]
 
 
 def _has_consult_signal(text: str) -> bool:
@@ -246,7 +242,7 @@ def _generate_card_pick_reply(choice_key: str, comment_text: str, profile: dict)
 
 _HESITATION_CONTEXT = {
     "A": ("💰", "お金・料金の心配", "LINE相談は無料であること、申込み不要で気軽に話せること"),
-    "B": ("🔮", "本当に変わるか・効果への不安", "変化した人の経験を自分の言葉で語り、変わらなくても正直に言うという誠実さ"),
+    "B": ("🔮", "本当に変わるか・効果への不安", "結果は約束できないこと、合わないと感じたら正直に言うという誠実さ（体験談や実績は語らない）"),
     "C": ("💬", "何を話せばいいかわからない", "生年月日だけでいい・何も準備しなくていい・話しながら一緒に見えてくる"),
 }
 

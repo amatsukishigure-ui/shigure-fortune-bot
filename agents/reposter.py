@@ -18,6 +18,7 @@ from core.state import (
     load_history, load_performance, load_json, enqueue_pending,
     load_queue, load_pending,
 )
+from core.claims import has_experience_claim
 from agents.writer import _get_season_context, JST, WEEKDAY_JP
 
 
@@ -116,7 +117,7 @@ def _find_repost_candidates() -> list:
             continue  # リポスト済みは除外
         if tid in waiting_ids or pattern_id in waiting_patterns:
             continue
-        if BANNED_PHRASE in h.get("text", ""):
+        if BANNED_PHRASE in h.get("text", "") or has_experience_claim(h.get("text", ""), *h.get("thread_posts", [])):
             continue
         if tid in recently_reposted_ids:
             continue  # 同じ元投稿を14日以内に再リポストしない
