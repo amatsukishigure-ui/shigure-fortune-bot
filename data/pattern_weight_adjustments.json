@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-31T02:23:58.513555",
+  "updated_at": "2026-12-31T08:42:39.162296",
   "locked": [
     "kotodama_rank"
   ],
   "lookback_days": 30,
   "adjustments": {
-    "coconala_monitor": 0.5,
-    "daily_energy": 1.114,
+    "daily_energy": 1.067,
     "harm_revelation": 0.5,
-    "zodiac_ranking": 1.039,
+    "zodiac_ranking": 0.995,
     "before_sleep": 0.5,
-    "caligula": 0.61,
+    "coconala_monitor": 0.5,
+    "caligula": 0.585,
     "fuusui_tip": 2.0,
     "ryumyaku_insight": 0.5,
     "ichi_gon": 0.5,
     "caution_rank": 0.5,
     "zodiac_target": 0.5,
-    "zodiac_deep": 1.601,
+    "zodiac_deep": 1.534,
     "lucky_combo": 0.5,
     "reply_magnet": 2.0,
     "kotodama_rank": 1.0
