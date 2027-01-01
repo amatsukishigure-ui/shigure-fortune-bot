@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:35:40.197476",
+  "updated_at": "2027-01-01T08:58:37.765551",
   "locked": [
     "kotodama_rank",
     "zodiac_deep",
@@ -7,7 +7,6 @@
   ],
   "lookback_days": 30,
   "adjustments": {
-    "before_sleep": 0.5,
     "coconala_monitor": 0.5,
     "caligula": 1.5,
     "fuusui_tip": 2.0,
@@ -21,6 +20,7 @@
     "lucky_combo": 0.5,
     "harm_revelation": 0.5,
     "reply_magnet": 2.0,
+    "before_sleep": 0.5,
     "kotodama_rank": 1.0
   }
 }
