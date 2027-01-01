@@ -17688,5 +17688,27 @@
     "pattern_id": "before_sleep",
     "post_id": "18147191932619367",
     "fetched_at": "2027-01-01T00:09:31.721402"
+  },
+  {
+    "views": 16,
+    "likes": 2,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "daily_energy",
+    "post_id": "18141066884494437",
+    "fetched_at": "2027-01-01T02:35:17.038788"
+  },
+  {
+    "views": 140,
+    "likes": 5,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0,
+    "pattern_id": "reply_magnet",
+    "post_id": "17962516458303284",
+    "fetched_at": "2027-01-01T02:35:18.008975"
   }
 ]
