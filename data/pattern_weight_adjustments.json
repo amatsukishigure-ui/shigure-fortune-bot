@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:37:52.487760",
+  "updated_at": "2027-01-02T14:16:28.397658",
   "locked": [
     "kotodama_rank",
     "zodiac_deep",
@@ -7,9 +7,8 @@
   ],
   "lookback_days": 30,
   "adjustments": {
-    "caution_rank": 0.5,
-    "daily_energy": 1.065,
-    "zodiac_ranking": 1.015,
+    "daily_energy": 1.066,
+    "zodiac_ranking": 1.016,
     "zodiac_target": 0.5,
     "caligula": 1.5,
     "zodiac_deep": 1.5,
@@ -17,6 +16,7 @@
     "coconala_monitor": 0.5,
     "ichi_gon": 0.5,
     "ryumyaku_insight": 0.5,
+    "caution_rank": 0.5,
     "harm_revelation": 0.5,
     "reply_magnet": 2.0,
     "fuusui_tip": 2.0,
